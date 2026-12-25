@@ -7,7 +7,11 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check",
+    "test": "vitest run",
+    "lint": "biome check .",
+    "format": "biome check --write ."
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",
