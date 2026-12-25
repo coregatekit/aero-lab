@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ข้อกำหนดทางเทคนิคและฟิสิกส์การบินเชิงลึก 6-DOF สำหรับอากาศยาน 3 ประเภท</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-nav: #0f172a;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-heading: #0f172a;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: #e0f2fe;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      margin: 0;
+      font-family: 'IBM Plex Sans Thai', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: var(--bg-nav);
+      color: #e2e8f0;
+      padding: 28px 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      border-right: 1px solid #1e293b;
+    }
+
+    .brand {
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      line-height: 1.4;
+      margin: 0;
+      color: #f8fafc;
+      font-weight: 700;
+    }
+
+    .toc-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      margin: 16px 0 8px;
+      font-weight: 600;
+    }
+
+    .toc ul { list-style: none; padding: 0; margin: 0; }
+    .toc li { margin-bottom: 2px; }
+
+    .toc a {
+      display: block;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.87rem;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .toc a:hover, .toc a.active {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+    }
+
+    .toc .sub-toc {
+      padding-left: 14px;
+      margin-top: 2px;
+      margin-bottom: 6px;
+      border-left: 1px solid #334155;
+      margin-left: 10px;
+    }
+
+    .toc .sub-toc a {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      padding: 4px 10px;
+    }
+
+    .sidebar-actions {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #1e293b;
+    }
+
+    .btn-print {
+      width: 100%;
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-print:hover { background: #0369a1; }
+
+    .main {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 44px 80px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 36px 40px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.25);
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: 1.9rem;
+      line-height: 1.3;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .summary-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .summary-card strong {
+      display: block;
+      color: #38bdf8;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .summary-card span {
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+      display: block;
+    }
+
+    section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 36px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      font-size: 1.48rem;
+      color: var(--text-heading);
+      margin: 0 0 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--accent-soft);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: var(--accent-dark);
+      margin: 28px 0 12px;
+      font-weight: 700;
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      color: var(--text-heading);
+      margin: 22px 0 10px;
+      font-weight: 700;
+    }
+
+    p { margin: 0 0 14px; }
+    ul, ol { margin: 0 0 16px; padding-left: 24px; }
+    li { margin-bottom: 8px; }
+    strong { color: var(--text-heading); }
+
+    .eq-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 20px;
+      margin: 16px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 18px 0;
+      font-size: 0.93rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border-left-color: var(--warn-border);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    thead th {
+      background: #0f172a;
+      color: #f8fafc;
+      text-align: left;
+      padding: 11px 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    tbody tr:hover { background: #f0f9ff; }
+    tbody tr:last-child td { border-bottom: none; }
+
+    figure {
+      margin: 22px 0;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .tech-svg { width: 100%; height: auto; display: block; }
+
+    figcaption {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .blueprint-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin: 18px 0;
+    }
+
+    .blueprint-card h4 {
+      margin-top: 0;
+      color: #0369a1;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .doc-footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding-top: 12px;
+    }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid #1e293b;
+      }
+      .main { padding: 24px 18px 56px; }
+      .summary-grid { grid-template-columns: 1fr; }
+      section { padding: 22px 18px; }
+      .hero { padding: 26px 22px; }
+    }
+
+    @media print {
+      .sidebar { display: none; }
+      .layout { display: block; }
+      .main { max-width: 100%; padding: 0; }
+      section { box-shadow: none; break-inside: avoid-page; border: 1px solid #cbd5e1; }
+      .hero { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      thead th { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-tag">6-DOF Technical Spec</span>
+        <h1>ฟิสิกส์การบินและแบบจำลองอากาศยาน 3 ประเภท</h1>
+      </div>
+      <nav class="toc">
+        <div class="toc-title">สารบัญเนื้อหา</div>
+        <ul>
+          <li><a href="#overview">บทสรุปผู้บริหาร</a></li>
+          <li>
+            <a href="#sec1">1. พื้นฐานอากาศพลศาสตร์กลาง</a>
+            <ul class="sub-toc">
+              <li><a href="#sec1-1">1.1 กลไกแรงยก &amp; NACA 2412</a></li>
+              <li><a href="#sec1-2">1.2 Lift, Drag &amp; Viterna Post-Stall</a></li>
+              <li><a href="#sec1-3">1.3 แบบจำลองชั้นบรรยากาศ ISA</a></li>
+              <li><a href="#sec1-4">1.4 ระบบควบคุม 3 แกน &amp; CG/CP/AC</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#sec2">2. เครื่องบินใบพัด (Piston &amp; Turboprop)</a>
+            <ul class="sub-toc">
+              <li><a href="#sec2-1">2.1 Rotating Airfoil &amp; BEMT</a></li>
+              <li><a href="#sec2-2">2.2 Piston vs Turboprop</a></li>
+              <li><a href="#sec2-3">2.3 Left-Turning &amp; Tip Mach Limit</a></li>
+              <li><a href="#sec2-4">2.4 พารามิเตอร์อ้างอิงจริง (3 รุ่น)</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#sec3">3. เครื่องบินเจ็ท (Turbojet &amp; Turbofan)</a>
+            <ul class="sub-toc">
+              <li><a href="#sec3-1">3.1 วัฏจักร Brayton &amp; Bypass Ratio</a></li>
+              <li><a href="#sec3-2">3.2 Thrust Lapse &amp; Spool-up Lag</a></li>
+              <li><a href="#sec3-3">3.3 Swept Wing &amp; Transonic Flow</a></li>
+              <li><a href="#sec3-4">3.4 พารามิเตอร์อ้างอิงจริง (3 รุ่น)</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#sec4">4. เฮลิคอปเตอร์ (Rotary-Wing)</a>
+            <ul class="sub-toc">
+              <li><a href="#sec4-1">4.1 Swashplate &amp; ระบบควบคุม</a></li>
+              <li><a href="#sec4-2">4.2 Phase Lag, Dissymmetry &amp; บานพับ</a></li>
+              <li><a href="#sec4-3">4.3 IGE/OGE, ETL, VRS &amp; Autorotation</a></li>
+              <li><a href="#sec4-4">4.4 พารามิเตอร์อ้างอิงจริง (2 รุ่น)</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#sec5">5. สื่อการสอน &amp; Simulation Blueprint</a>
+            <ul class="sub-toc">
+              <li><a href="#sec5-1">5.1 ตารางเปรียบเทียบและ Edge Cases</a></li>
+              <li><a href="#sec5-2">5.2 ความเข้าใจผิดที่พบบ่อย (6 ข้อ)</a></li>
+              <li><a href="#sec5-3">5.3 พิมพ์เขียวลูปคำนวณ 6-DOF</a></li>
+            </ul>
+          </li>
+          <li><a href="#references">แหล่งอ้างอิงมาตรฐาน</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-actions">
+        <button class="btn-print" onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="hero" id="overview">
+        <div class="hero-badges">
+          <span class="badge">AEROSPACE ENGINEERING</span>
+          <span class="badge">6-DOF RIGID BODY</span>
+          <span class="badge">EDUCATIONAL MEDIA SPEC</span>
+          <span class="badge">SI &amp; AVIATION UNITS</span>
+        </div>
+        <h1>ข้อกำหนดทางเทคนิคและฟิสิกส์การบินเชิงลึกสำหรับสื่อการเรียนรู้และระบบจำลอง 6-DOF ของอากาศยาน 3 ประเภท</h1>
+        <p>
+          อากาศยานปีกตรึงเครื่องยนต์ใบพัด (Propeller Aircraft), อากาศยานเครื่องยนต์เจ็ท (Jet Aircraft) และเฮลิคอปเตอร์ (Helicopter)
+          ใช้สมการพลศาสตร์วัตถุแข็งเกร็ง 6 องศาอิสระ (6-DOF Rigid Body Equations of Motion) และหลักการอนุรักษ์โมเมนตัมร่วมกันเป็นแกนกลาง
+          แต่แตกต่างกันอย่างมีนัยสำคัญในกลไกสร้างแรงอากาศพลศาสตร์ (Aerodynamic Force Generation), พลศาสตร์ระบบขับเคลื่อน (Propulsion Dynamics)
+          และการจับคู่ข้ามแกนควบคุม (Control Cross-Coupling)
+        </p>
+        <div class="summary-grid">
+          <div class="summary-card">
+            <strong>1. Propeller Aircraft</strong>
+            <span>จำลอง Left-Turning Tendencies 4 ประการ, Blade Twist/BEMT, Gagg-Farrar/Flat-Rating และ Tip Mach Limit</span>
+          </div>
+          <div class="summary-card">
+            <strong>2. Jet Aircraft</strong>
+            <span>จำลอง Mattingly Thrust Lapse, Nonlinear Spool-up Lag (FAR 33.73), Korn/Lock Wave Drag และ Mach Tuck</span>
+          </div>
+          <div class="summary-card">
+            <strong>3. Helicopter / Rotary-Wing</strong>
+            <span>จำลอง Swashplate, Aerodynamic Phase Lag (75°–90°), Pitt-Peters Dynamic Inflow, Cheeseman-Bennett IGE, VRS และ Autorotation</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="callout callout-warn">
+        <strong>ขอบเขตและข้อจำกัดข้อมูลทางวิศวกรรม:</strong> รายงานฉบับนี้รวบรวมพารามิเตอร์อ้างอิงจริงของอากาศยานตัวแทน 8 รุ่น
+        (Cessna 172S, Beechcraft King Air 350i, ATR 72-600, Airbus A320neo, Boeing 737-800, F-16C Block 50, Robinson R44 Raven II และ Bell 407)
+        สำหรับพารามิเตอร์อากาศพลศาสตร์ในช่วงหลังการร่วงหล่น (Post-Stall), แรงต้านคลื่นความเร็วใกล้เสียง และแรงขับเจ็ทในสภาวะการบินจริงบางส่วน
+        อาศัยแบบจำลองกึ่งเชิงประจักษ์มาตรฐาน (Viterna, Korn/Lock, Mattingly และ NASA TP-1538) ส่วนค่าที่ไม่ได้ระบุในเอกสารข้อกำหนดมาตรฐานจะระบุไว้อย่างชัดเจนแทนการคาดเดา
+      </div>
+
+      <!-- SECTION 1 -->
+      <section id="sec1">
+        <h2><span class="sec-num">1</span> พื้นฐานอากาศพลศาสตร์กลางและแบบจำลองฟิสิกส์การบิน (Unified Aerodynamics &amp; Flight Physics Model)</h2>
+
+        <h3 id="sec1-1">1.1 กลไกการเกิดแรงยกและพฤติกรรมของ Airfoil กรณีศึกษา NACA 2412</h3>
+        <p>
+          แรงยกทางอากาศพลศาสตร์ (Aerodynamic Lift) เกิดจากอันตรกิริยาเชิงพลศาสตร์ระหว่างกระแสอากาศกับพื้นผิวของแพนอากาศ (Airfoil)
+          ซึ่งเป็นผลลัพธ์ร่วมกันของการเบี่ยงเบนทิศทางการไหลของอากาศลงด้านล่าง (Downwash / Flow Turning) และการกระจายตัวของความดันกับความเร็วรอบแพนอากาศ
+          คำอธิบายมาตรฐานของ NASA Glenn Research Center ชี้ชัดว่าทั้ง <strong>หลักการของเบอร์นูลลี (Bernoulli's Principle)</strong>
+          ที่คำนวณแรงจากการอินทิเกรตความต่างความดันบนผิวบนและผิวล่าง (Pressure-Area Integration) และ <strong>กฎข้อที่ 3 ของนิวตัน (Newton's Third Law)</strong>
+          ที่อธิบายแรงปฏิกิริยาจากการเปลี่ยนโมเมนตัมของมวลอากาศลงด้านล่าง ต่างเป็นมุมมองทางคณิตศาสตร์ที่ถูกต้องและสอดคล้องกันภายใต้ชุดสมการหลักเดียวกัน คือ
+          <strong>สมการออยเลอร์ (Euler Equations)</strong> สำหรับการไหลไร้น้ำหนืด และ <strong>สมการนาเวียร์–สโตกส์ (Navier-Stokes Equations)</strong>
+          เมื่อรวมผลของความหนืดและชั้นขอบ (Boundary Layer)
+        </p>
+        <p>
+          ในทางอากาศพลศาสตร์เชิงวิเคราะห์ การเกิดแรงยกยังอธิบายผ่านแนวคิด <strong>การไหลเวียน (Circulation, $\Gamma$)</strong>
+          ตาม <strong>ทฤษฎีบทคุตตา–จูคอฟสกี (Kutta-Joukowski Theorem)</strong> ซึ่งเชื่อมโยงแรงยกต่อหนึ่งหน่วยความยาวปีกเข้ากับความหนาแน่น ความเร็วอิสระ
+          และการไหลเวียนรอบแพนอากาศ ($L' = \rho V_\infty \Gamma$) ความหนืดของอากาศบังคับให้กระแสไหลหลุดออกจากขอบท้ายที่แหลมคมอย่างเรียบเนียนตามเงื่อนไขคุตตา
+          ส่งผลให้เกิดสนามการไหลเวียนที่เร่งความเร็วอากาศเหนือผิวบน (ลดความดันสถิต) ชะลอความเร็วใต้ผิวล่าง (เพิ่มความดันสถิต) และกดมวลอากาศด้านหลังแพนอากาศให้ไหลเบี่ยงลงด้านล่างอย่างต่อเนื่อง
+        </p>
+        <p>
+          แพนอากาศกรณีศึกษามาตรฐานที่ใช้กันอย่างกว้างขวางในเครื่องบินฝึกและสื่อการสอนคือ <strong>NACA 2412</strong> ซึ่งเป็นพื้นฐานปีกของเครื่องบินตระกูล Cessna 152, 172 และ 182
+          รหัส 4 หลักระบุเรขาคณิตโดยตรง ได้แก่ ความโค้งสูงสุดของเส้นกึ่งกลาง (Maximum Camber) 2% ของคอร์ด ($0.02c$) ที่ตำแหน่ง 40% ของคอร์ด ($0.40c$)
+          และมีความหนาสูงสุด (Maximum Thickness) 12% ของคอร์ด ($0.12c$) ตั้งอยู่ที่ตำแหน่ง 30% ของคอร์ด (หรือ ~29.9%$c$ ตามสมการพหุนาม)
+          คุณลักษณะหลักจากข้อมูลอุโมงค์ลม NACA Report 824 และตำรา <em>Theory of Wing Sections</em> (Abbott &amp; von Doenhoff) สรุปได้ดังนี้:
+        </p>
+        <ul>
+          <li><strong>มุมปะทะแรงยกเป็นศูนย์ ($\alpha_{L=0}$) และแรงยกที่มุมศูนย์:</strong> มีค่า $\alpha_{L=0}$ ประมาณ $-2.0^\circ$ ถึง $-2.2^\circ$ (ทฤษฎีแพนอากาศบางให้ค่า $-2.077^\circ$) ส่งผลให้ที่มุมปะทะ $0^\circ$ แพนอากาศยังคงสร้างสัมประสิทธิ์แรงยก $C_{l,0}$ ประมาณ $0.20\text{--}0.25$</li>
+          <li><strong>ความชันเส้นกราฟแรงยก ($C_{l\alpha}$):</strong> ประมาณ $0.104\ \text{deg}^{-1}$ (หรือ $\approx 5.96\ \text{rad}^{-1}$ ต่ำกว่าค่าในอุดมคติ $2\pi \approx 6.283\ \text{rad}^{-1}$ เล็กน้อยเนื่องจากผลของความหนาและชั้นขอบ)</li>
+          <li><strong>ค่าสัมประสิทธิ์แรงยกสูงสุด ($C_{l,\max}$) และมุมร่วงหล่น ($\alpha_{\text{stall}}$):</strong> ในอุโมงค์ลมผิวเรียบที่ $Re = 3 \times 10^6$ ถึง $9 \times 10^6$ ค่า $C_{l,\max}$ อยู่ในช่วง $1.62\text{--}1.70$ ที่มุมปะทะ $16^\circ\text{--}17^\circ$ ส่วนที่ $Re = 1 \times 10^6$ แบบจำลอง XFOIL ทำนาย $C_{l,\max} \approx 1.55\text{--}1.58$ ที่ $16.0^\circ\text{--}16.5^\circ$ (ข้อควรระวัง: XFOIL มักทำนาย $C_{l,\max}$ สูงกว่าค่าทดลองจริงราว $+16.6\%$ และเมื่อผิวปีกมีความหยาบมาตรฐาน เช่น คราบแมลงหรือน้ำแข็ง ค่า $C_{l,\max}$ จะลดลงถึง $0.30\text{--}0.49$)</li>
+          <li><strong>แรงต้านต่ำสุดและจุดศูนย์กลางอากาศพลศาสตร์:</strong> มีค่า $C_{d,\min}$ ประมาณ $0.0055\text{--}0.0060$ (ผิวเรียบที่ $Re = 1\text{--}6 \times 10^6$) ค่าสัมประสิทธิ์โมเมนต์รอบคอร์ดส่วนสี่ $C_{m,c/4}$ อยู่ที่ประมาณ $-0.050$ ถึง $-0.053$ (โมเมนต์ก้มหัว Nose-Down) และจุด Aerodynamic Center อยู่ที่ประมาณ $24.7\%\text{--}25\%$ ของคอร์ด</li>
+        </ul>
+
+        <h3 id="sec1-2">1.2 สมการแรงยก แรงต้าน โมเมนต์ดัดเงย และพฤติกรรม Pre-Stall ถึง Post-Stall</h3>
+        <p>
+          แรงและโมเมนต์อากาศพลศาสตร์พื้นฐานของปีกสามมิติ (Finite Wing) กำหนดผ่านความดันพลวัต (Dynamic Pressure, $\bar{q} = \frac{1}{2}\rho V^2$),
+          พื้นที่ปีกอ้างอิง ($S$) และความยาวคอร์ดอากาศพลศาสตร์เฉลี่ย (Mean Aerodynamic Chord, $\bar{c}$):
+        </p>
+        <div class="eq-box">
+          $$L = \bar{q} S C_L = \frac{1}{2}\rho V^2 S C_L, \qquad M_{ac} = \bar{q} S \bar{c} C_{m,ac} = \frac{1}{2}\rho V^2 S \bar{c} C_{m,ac}$$
+          $$D = \bar{q} S C_D = \frac{1}{2}\rho V^2 S \left(C_{D,0} + C_{D,i}\right) = \frac{1}{2}\rho V^2 S \left(C_{D,0} + \frac{C_L^2}{\pi e AR}\right)$$
+        </div>
+        <p>
+          แรงต้านรวมประกอบด้วยสององค์ประกอบหลักที่แปรผันสวนทางกันตามความเร็วอากาศในสภาวะบินระดับ ($L = W$):
+          <strong>แรงต้านปรสิต (Parasitic Drag, $D_p = \frac{1}{2}\rho V^2 S C_{D,0}$)</strong> รวมแรงต้านเสียดทานผิว (Skin Friction), แรงต้านรูปร่าง (Form Drag)
+          และแรงต้านการแทรกสอด (Interference Drag) โดยเพิ่มขึ้นตาม $V^2$ ขณะที่ <strong>แรงต้านเหนี่ยวนำ (Induced Drag, $D_i = \frac{2W^2}{\rho V^2 S \pi e AR}$)</strong>
+          เกิดจากกระแสน้ำวนปลายปีก (Wingtip Vortices) ที่เหนี่ยวนำมุมลมกดลง (Downwash Angle, $\alpha_i$) และเอียงเวกเตอร์แรงยกไปด้านหลัง โดยแปรผกผันกับ $V^2$,
+          อัตราส่วนลักษณะปีก ($AR = b^2/S$) และตัวประกอบประสิทธิภาพออสวอลด์ ($e \approx 0.70\text{--}0.85$, เช่น $\approx 0.71$ ใน Cessna 172)
+          จุดตัดระหว่างเส้นแรงต้านปรสิตและแรงต้านเหนี่ยวนำคือจุดแรงต้านรวมต่ำสุด ($D_{\min}$) ให้ค่า $(L/D)_{\max}$ และความเร็วร่อนไกลที่สุด (Best Glide Speed, $V_{BG}$)
+        </p>
+        <p>
+          เมื่อมุมปะทะ ($\alpha$) เกินมุมวิกฤต ($\alpha_{\text{stall}}$) ชั้นขอบบนผิวปีกเกิดการแยกตัว (Flow Separation) ทำให้ $C_L$ ลดลงและ $C_D$ พุ่งขึ้นอย่างเฉียบพลัน
+          สำหรับระบบจำลอง 6-DOF ต้องขยายกราฟให้ครอบคลุมครบ $360^\circ$ (ตั้งแต่ $-180^\circ$ ถึง $+180^\circ$) เพื่อให้จำลอง Spin และ Deep Stall ได้เสถียร
+          ด้วย <strong>แบบจำลอง Viterna Extrapolation (NASA TM-82944 / NREL AirfoilPrep)</strong> ที่กำหนด $C_{d,\max} = 1.11 + 0.018 \cdot AR$
+          ในช่วง $\alpha_s \le \alpha \le 90^\circ$ (พร้อมตัวคูณปรับขนาด $0.7$ ในย่านมุมกลับด้าน $90^\circ\text{--}180^\circ$):
+        </p>
+        <div class="eq-box">
+          $$C_l(\alpha) = \frac{C_{d,\max}}{2}\sin(2\alpha) + A\frac{\cos^2\alpha}{\sin\alpha}, \qquad C_d(\alpha) = C_{d,\max}\sin^2\alpha + B\cos\alpha$$
+          $$A = \left(C_{l,s} - C_{d,\max}\sin\alpha_s\cos\alpha_s\right)\frac{\sin\alpha_s}{\cos^2\alpha_s}, \qquad B = \frac{C_{d,s} - C_{d,\max}\sin^2\alpha_s}{\cos\alpha_s}$$
+        </div>
+        <p>
+          หรืออีกทางเลือกหนึ่งสำหรับตัวจำลองที่ต้องการฟังก์ชันหาอนุพันธ์ได้เรียบต่อเนื่องคือ <strong>แบบจำลอง Sigmoid Blending (Beard &amp; McLain)</strong>:
+        </p>
+        <div class="eq-box">
+          $$\sigma(\alpha) = \frac{1 + e^{-M(\alpha - \alpha_0)} + e^{M(\alpha + \alpha_0)}}{\left(1 + e^{-M(\alpha - \alpha_0)}\right)\left(1 + e^{M(\alpha + \alpha_0)}\right)}$$
+          $$C_L(\alpha) = \left[1 - \sigma(\alpha)\right]\left(C_{L0} + C_{L\alpha}\alpha\right) + \sigma(\alpha)\left[2\,\operatorname{sgn}(\alpha)\sin^2\alpha\cos\alpha\right]$$
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 760 340" class="tech-svg" role="img" aria-label="NACA 2412 Pre-Stall and Viterna Post-Stall Curve">
+  <rect x="0" y="0" width="760" height="340" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="259.2" y="32" width="470.8" height="260" fill="#fef2f2" opacity="0.55"/>
+  <text x="269.2" y="48" font-size="11" font-weight="600" fill="#b91c1c">Post-Stall Region (Viterna Model, AR = 7.32)</text>
+  <text x="70" y="48" font-size="11" font-weight="600" fill="#0369a1">Pre-Stall (Attached Flow)</text>
+  <line x1="62.0" y1="32" x2="62.0" y2="292" stroke="#e2e8f0" stroke-width="1" /><text x="62.0" y="310" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">-15°</text><line x1="157.4" y1="32" x2="157.4" y2="292" stroke="#e2e8f0" stroke-width="1" /><text x="157.4" y="310" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">0°</text><line x1="259.2" y1="32" x2="259.2" y2="292" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5,4"/><text x="259.2" y="310" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">16°</text><line x1="348.3" y1="32" x2="348.3" y2="292" stroke="#e2e8f0" stroke-width="1" /><text x="348.3" y="310" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">30°</text><line x1="443.7" y1="32" x2="443.7" y2="292" stroke="#e2e8f0" stroke-width="1" /><text x="443.7" y="310" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">45°</text><line x1="539.1" y1="32" x2="539.1" y2="292" stroke="#e2e8f0" stroke-width="1" /><text x="539.1" y="310" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">60°</text><line x1="634.6" y1="32" x2="634.6" y2="292" stroke="#e2e8f0" stroke-width="1" /><text x="634.6" y="310" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">75°</text><line x1="730.0" y1="32" x2="730.0" y2="292" stroke="#e2e8f0" stroke-width="1" /><text x="730.0" y="310" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">90°</text>
+  <line x1="62" y1="292.0" x2="730" y2="292.0" stroke="#e2e8f0" stroke-width="1"/><text x="52" y="296.0" text-anchor="end" font-size="11" fill="#475569">-1.5</text><line x1="62" y1="252.6" x2="730" y2="252.6" stroke="#e2e8f0" stroke-width="1"/><text x="52" y="256.6" text-anchor="end" font-size="11" fill="#475569">-1.0</text><line x1="62" y1="213.2" x2="730" y2="213.2" stroke="#e2e8f0" stroke-width="1"/><text x="52" y="217.2" text-anchor="end" font-size="11" fill="#475569">-0.5</text><line x1="62" y1="173.8" x2="730" y2="173.8" stroke="#94a3b8" stroke-width="1.2"/><text x="52" y="177.8" text-anchor="end" font-size="11" fill="#475569">0.0</text><line x1="62" y1="134.4" x2="730" y2="134.4" stroke="#e2e8f0" stroke-width="1"/><text x="52" y="138.4" text-anchor="end" font-size="11" fill="#475569">0.5</text><line x1="62" y1="95.0" x2="730" y2="95.0" stroke="#e2e8f0" stroke-width="1"/><text x="52" y="99.0" text-anchor="end" font-size="11" fill="#475569">1.0</text><line x1="62" y1="55.6" x2="730" y2="55.6" stroke="#e2e8f0" stroke-width="1"/><text x="52" y="59.6" text-anchor="end" font-size="11" fill="#475569">1.5</text>
+  <path d="M 62.0,279.5 L 65.2,275.4 L 68.4,271.3 L 71.5,267.2 L 74.7,263.1 L 77.9,259.0 L 81.1,254.9 L 84.3,250.8 L 87.4,246.7 L 90.6,242.6 L 93.8,238.6 L 97.0,234.5 L 100.2,230.4 L 103.4,226.3 L 106.5,222.2 L 109.7,218.1 L 112.9,214.0 L 116.1,209.9 L 119.3,205.8 L 122.4,201.7 L 125.6,197.6 L 128.8,193.5 L 132.0,189.4 L 135.2,185.3 L 138.3,181.2 L 141.5,177.1 L 144.7,173.0 L 147.9,168.9 L 151.1,164.8 L 154.2,160.7 L 157.4,156.6 L 160.6,152.5 L 163.8,148.4 L 167.0,144.3 L 170.2,140.2 L 173.3,136.1 L 176.5,132.0 L 179.7,127.9 L 182.9,123.8 L 186.1,119.7 L 189.2,115.6 L 192.4,111.5 L 195.6,107.4 L 198.8,103.4 L 202.0,99.3 L 205.1,95.2 L 208.3,91.1 L 211.5,87.0 L 214.7,82.9 L 217.9,78.8 L 221.0,74.7 L 224.2,70.6 L 227.4,66.5 L 230.6,62.4 L 233.8,58.3 L 237.0,55.8 L 240.1,53.7 L 243.3,51.9 L 246.5,50.4 L 249.7,49.2 L 252.9,48.4 L 256.0,47.9 L 259.2,47.8 L 262.4,50.5 L 265.6,53.0 L 268.8,55.4 L 271.9,57.6 L 275.1,59.7 L 278.3,61.7 L 281.5,63.5 L 284.7,65.3 L 287.8,66.9 L 291.0,68.4 L 294.2,69.9 L 297.4,71.3 L 300.6,72.6 L 303.8,73.9 L 306.9,75.0 L 310.1,76.2 L 313.3,77.3 L 316.5,78.3 L 319.7,79.3 L 322.8,80.2 L 326.0,81.1 L 329.2,82.0 L 332.4,82.8 L 335.6,83.7 L 338.7,84.4 L 341.9,85.2 L 345.1,85.9 L 348.3,86.6 L 351.5,87.3 L 354.6,88.0 L 357.8,88.7 L 361.0,89.3 L 364.2,89.9 L 367.4,90.6 L 370.6,91.2 L 373.7,91.7 L 376.9,92.3 L 380.1,92.9 L 383.3,93.5 L 386.5,94.0 L 389.6,94.6 L 392.8,95.1 L 396.0,95.7 L 399.2,96.2 L 402.4,96.8 L 405.5,97.3 L 408.7,97.8 L 411.9,98.4 L 415.1,98.9 L 418.3,99.4 L 421.4,100.0 L 424.6,100.5 L 427.8,101.1 L 431.0,101.6 L 434.2,102.1 L 437.4,102.7 L 440.5,103.2 L 443.7,103.8 L 446.9,104.3 L 450.1,104.9 L 453.3,105.5 L 456.4,106.0 L 459.6,106.6 L 462.8,107.2 L 466.0,107.8 L 469.2,108.3 L 472.3,108.9 L 475.5,109.5 L 478.7,110.1 L 481.9,110.7 L 485.1,111.4 L 488.2,112.0 L 491.4,112.6 L 494.6,113.2 L 497.8,113.9 L 501.0,114.5 L 504.2,115.2 L 507.3,115.9 L 510.5,116.5 L 513.7,117.2 L 516.9,117.9 L 520.1,118.6 L 523.2,119.3 L 526.4,120.0 L 529.6,120.7 L 532.8,121.4 L 536.0,122.1 L 539.1,122.8 L 542.3,123.6 L 545.5,124.3 L 548.7,125.1 L 551.9,125.8 L 555.0,126.6 L 558.2,127.3 L 561.4,128.1 L 564.6,128.9 L 567.8,129.7 L 571.0,130.5 L 574.1,131.3 L 577.3,132.1 L 580.5,132.9 L 583.7,133.7 L 586.9,134.5 L 590.0,135.3 L 593.2,136.1 L 596.4,137.0 L 599.6,137.8 L 602.8,138.7 L 605.9,139.5 L 609.1,140.4 L 612.3,141.2 L 615.5,142.1 L 618.7,142.9 L 621.8,143.8 L 625.0,144.7 L 628.2,145.5 L 631.4,146.4 L 634.6,147.3 L 637.8,148.2 L 640.9,149.1 L 644.1,149.9 L 647.3,150.8 L 650.5,151.7 L 653.7,152.6 L 656.8,153.5 L 660.0,154.4 L 663.2,155.3 L 666.4,156.2 L 669.6,157.1 L 672.7,158.0 L 675.9,158.9 L 679.1,159.8 L 682.3,160.6 L 685.5,161.5 L 688.6,162.4 L 691.8,163.3 L 695.0,164.2 L 698.2,165.1 L 701.4,166.0 L 704.6,166.9 L 707.7,167.7 L 710.9,168.6 L 714.1,169.5 L 717.3,170.4 L 720.5,171.2 L 723.6,172.1 L 726.8,173.0 L 730.0,173.8" fill="none" stroke="#0284c7" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M 62.0,171.4 L 65.2,171.6 L 68.4,171.7 L 71.5,171.8 L 74.7,171.9 L 77.9,172.0 L 81.1,172.1 L 84.3,172.2 L 87.4,172.3 L 90.6,172.4 L 93.8,172.5 L 97.0,172.6 L 100.2,172.6 L 103.4,172.7 L 106.5,172.8 L 109.7,172.8 L 112.9,172.9 L 116.1,173.0 L 119.3,173.0 L 122.4,173.1 L 125.6,173.1 L 128.8,173.2 L 132.0,173.2 L 135.2,173.2 L 138.3,173.3 L 141.5,173.3 L 144.7,173.3 L 147.9,173.3 L 151.1,173.3 L 154.2,173.4 L 157.4,173.4 L 160.6,173.4 L 163.8,173.4 L 167.0,173.4 L 170.2,173.3 L 173.3,173.3 L 176.5,173.3 L 179.7,173.3 L 182.9,173.3 L 186.1,173.2 L 189.2,173.2 L 192.4,173.2 L 195.6,173.1 L 198.8,173.1 L 202.0,173.0 L 205.1,173.0 L 208.3,172.9 L 211.5,172.8 L 214.7,172.8 L 217.9,172.7 L 221.0,172.6 L 224.2,172.6 L 227.4,172.5 L 230.6,172.4 L 233.8,172.3 L 237.0,172.2 L 240.1,172.1 L 243.3,172.0 L 246.5,171.8 L 249.7,171.7 L 252.9,171.5 L 256.0,171.3 L 259.2,171.1 L 262.4,170.8 L 265.6,170.3 L 268.8,169.8 L 271.9,169.3 L 275.1,168.8 L 278.3,168.3 L 281.5,167.7 L 284.7,167.2 L 287.8,166.6 L 291.0,166.0 L 294.2,165.4 L 297.4,164.8 L 300.6,164.2 L 303.8,163.6 L 306.9,162.9 L 310.1,162.3 L 313.3,161.6 L 316.5,161.0 L 319.7,160.3 L 322.8,159.6 L 326.0,158.9 L 329.2,158.2 L 332.4,157.5 L 335.6,156.8 L 338.7,156.0 L 341.9,155.3 L 345.1,154.5 L 348.3,153.8 L 351.5,153.0 L 354.6,152.2 L 357.8,151.5 L 361.0,150.7 L 364.2,149.9 L 367.4,149.1 L 370.6,148.3 L 373.7,147.5 L 376.9,146.6 L 380.1,145.8 L 383.3,145.0 L 386.5,144.2 L 389.6,143.3 L 392.8,142.5 L 396.0,141.6 L 399.2,140.8 L 402.4,139.9 L 405.5,139.0 L 408.7,138.2 L 411.9,137.3 L 415.1,136.4 L 418.3,135.6 L 421.4,134.7 L 424.6,133.8 L 427.8,132.9 L 431.0,132.0 L 434.2,131.2 L 437.4,130.3 L 440.5,129.4 L 443.7,128.5 L 446.9,127.6 L 450.1,126.7 L 453.3,125.9 L 456.4,125.0 L 459.6,124.1 L 462.8,123.2 L 466.0,122.3 L 469.2,121.4 L 472.3,120.6 L 475.5,119.7 L 478.7,118.8 L 481.9,117.9 L 485.1,117.1 L 488.2,116.2 L 491.4,115.4 L 494.6,114.5 L 497.8,113.6 L 501.0,112.8 L 504.2,111.9 L 507.3,111.1 L 510.5,110.3 L 513.7,109.4 L 516.9,108.6 L 520.1,107.8 L 523.2,107.0 L 526.4,106.2 L 529.6,105.4 L 532.8,104.6 L 536.0,103.8 L 539.1,103.0 L 542.3,102.2 L 545.5,101.5 L 548.7,100.7 L 551.9,99.9 L 555.0,99.2 L 558.2,98.5 L 561.4,97.7 L 564.6,97.0 L 567.8,96.3 L 571.0,95.6 L 574.1,94.9 L 577.3,94.2 L 580.5,93.6 L 583.7,92.9 L 586.9,92.3 L 590.0,91.6 L 593.2,91.0 L 596.4,90.4 L 599.6,89.8 L 602.8,89.2 L 605.9,88.6 L 609.1,88.0 L 612.3,87.5 L 615.5,86.9 L 618.7,86.4 L 621.8,85.8 L 625.0,85.3 L 628.2,84.8 L 631.4,84.3 L 634.6,83.9 L 637.8,83.4 L 640.9,82.9 L 644.1,82.5 L 647.3,82.1 L 650.5,81.7 L 653.7,81.3 L 656.8,80.9 L 660.0,80.5 L 663.2,80.2 L 666.4,79.8 L 669.6,79.5 L 672.7,79.2 L 675.9,78.9 L 679.1,78.6 L 682.3,78.3 L 685.5,78.1 L 688.6,77.8 L 691.8,77.6 L 695.0,77.4 L 698.2,77.2 L 701.4,77.0 L 704.6,76.8 L 707.7,76.7 L 710.9,76.5 L 714.1,76.4 L 717.3,76.3 L 720.5,76.2 L 723.6,76.1 L 726.8,76.0 L 730.0,76.0" fill="none" stroke="#ea580c" stroke-width="2.8" stroke-linejoin="round"/>
+  <circle cx="259.2" cy="47.8" r="4.5" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
+  <text x="265.2" y="41.8" font-size="11" font-weight="700" fill="#0369a1">Stall Peak: Cl = 1.60 @ 16°</text>
+  <circle cx="443.7" cy="103.8" r="4" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
+  <text x="449.7" y="96.8" font-size="10.5" fill="#0369a1">Cl ≈ 0.89 @ 45°</text>
+  <circle cx="443.7" cy="128.5" r="4" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+  <text x="449.7" y="142.5" font-size="10.5" fill="#c2410c">Cd ≈ 0.58 @ 45°</text>
+  <circle cx="730.0" cy="76.0" r="4" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+  <text x="722.0" y="68.0" text-anchor="end" font-size="10.5" font-weight="600" fill="#c2410c">Cd,max = 1.24</text>
+  <text x="396.0" y="330" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">Angle of Attack, α (degrees)</text>
+  <text x="18" y="162.0" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b" transform="rotate(-90 18 162.0)">Coefficient (Cl, Cd)</text>
+  <rect x="555" y="234" width="166" height="48" rx="6" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1"/>
+  <line x1="565" y1="250" x2="590" y2="250" stroke="#0284c7" stroke-width="3"/>
+  <text x="597" y="254" font-size="11" font-weight="600" fill="#0f172a">Lift Coeff (Cl)</text>
+  <line x1="565" y1="269" x2="590" y2="269" stroke="#ea580c" stroke-width="3"/>
+  <text x="597" y="273" font-size="11" font-weight="600" fill="#0f172a">Drag Coeff (Cd)</text>
+</svg>
+          <figcaption>
+            <strong>รูปที่ 1.1:</strong> พฤติกรรมสัมประสิทธิ์แรงยก ($C_l$) และแรงต้าน ($C_d$) ของแพนอากาศ NACA 2412 ตั้งแต่ย่าน Pre-Stall จนถึง Post-Stall แบบ Viterna ($AR = 7.32$, $C_{d,\max} = 1.242$)
+            สังเกตว่าหลังผ่านจุด Stall ที่ $16^\circ$ แรงยกไม่ได้ลดลงเหลือศูนย์ทันที (ยังเหลือ $C_l \approx 0.89$ ที่ $45^\circ$)
+            แต่แรงต้านพุ่งขึ้นเกือบ 40 เท่าจาก $0.032$ เป็น $1.24$ ที่ $90^\circ$ ทำให้อัตราส่วน $L/D$ ถล่มลงอย่างรุนแรง
+          </figcaption>
+        </figure>
+
+        <h3 id="sec1-3">1.3 แบบจำลองชั้นบรรยากาศมาตรฐานสากล (ISA Atmosphere Model) และผลกระทบต่อการบิน</h3>
+        <p>
+          มาตรฐานสากล <strong>International Standard Atmosphere (ISA, ICAO Doc 7488)</strong> กำหนดค่าอ้างอิงระดับน้ำทะเล (MSL, $h = 0$) ไว้ที่
+          $T_0 = 288.15\ \text{K}$ ($15.0\ ^\circ\text{C}$ / $59.0\ ^\circ\text{F}$), $P_0 = 101,325\ \text{Pa}$ ($1,013.25\ \text{hPa}$ / $29.92\ \text{inHg}$),
+          $\rho_0 = 1.2250\ \text{kg/m}^3$ ($0.002378\ \text{slug/ft}^3$) และความเร็วเสียง $a_0 = \sqrt{\gamma R T_0} = 340.29\ \text{m/s}$ ($661.5\ \text{kt}$)
+          โดยมี $R = 287.053\ \text{J/(kg}\cdot\text{K)}$, $\gamma = 1.4$ และ $g_0 = 9.80665\ \text{m/s}^2$
+        </p>
+        <div class="eq-box">
+          $$\textbf{Troposphere (0–11 km):}\quad T(h) = T_0 - 0.0065h, \quad P(h) = P_0 \left(\frac{T(h)}{T_0}\right)^{5.25588}, \quad \rho(h) = \frac{P(h)}{RT(h)}$$
+          $$\textbf{Lower Stratosphere (11–20 km):}\quad T_{11} = 216.65\ \text{K}, \quad P(h) = P_{11}\exp\!\left[-\frac{g_0(h-11000)}{RT_{11}}\right], \quad \rho(h) = \rho_{11}\exp\!\left[-\frac{g_0(h-11000)}{RT_{11}}\right]$$
+        </div>
+        <p>
+          เนื่องจากความเร็วอ่านได้บนมาตรวัดปรับเทียบตามความดันพลวัตระดับน้ำทะเล ($\frac{1}{2}\rho V_{\text{TAS}}^2 = \frac{1}{2}\rho_0 V_{\text{EAS}}^2$)
+          อัตราส่วน $V_{\text{TAS}}/V_{\text{EAS}} = 1/\sqrt{\sigma}$ (เมื่อ $\sigma = \rho/\rho_0$) จึงพุ่งขึ้นเป็น $1.835\times$ ที่โทรโพพอส และ $2.015\times$ ที่ $40,000\ \text{ft}$
+          ขณะเดียวกันในวันอากาศร้อนกว่ามาตรฐาน (เช่น ISA $+15\ ^\circ\text{C}$) ความหนาแน่นอากาศจะลดลงเทียบเท่าการบินที่ <strong>Density Altitude</strong> สูงขึ้น ทำให้ระยะวิ่งขึ้นยาวขึ้นและอัตราไต่ลดลง
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ความสูง (ft / m)</th>
+                <th>อุณหภูมิ $T$ (°C / K)</th>
+                <th>ความดัน $P$ (hPa)</th>
+                <th>ความหนาแน่น $\rho$ (kg/m³)</th>
+                <th>$\sigma$ ($\rho/\rho_0$)</th>
+                <th>ความเร็วเสียง $a$ (m/s / kt)</th>
+                <th>กำลังลูกสูบ Gagg-Farrar</th>
+                <th>กำลัง Turboprop ($\sigma^{0.75}$)</th>
+                <th>แรงขับ Turbofan (M=0.78)</th>
+                <th>$\text{TAS}/\text{EAS}$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>0 ft (0 m)</td><td>15.00 / 288.15</td><td>1,013.25</td><td>1.2250</td><td>1.0000</td><td>340.29 / 661.5</td><td>100.0%</td><td>100.0%</td><td>58.7%</td><td>1.000x</td></tr>
+              <tr><td>5,000 ft (1,524 m)</td><td>5.09 / 278.24</td><td>843.07</td><td>1.0555</td><td>0.8617</td><td>334.39 / 650.0</td><td>84.3%</td><td>89.4%</td><td>53.6%</td><td>1.077x</td></tr>
+              <tr><td>10,000 ft (3,048 m)</td><td>-4.81 / 268.34</td><td>696.82</td><td>0.9046</td><td>0.7385</td><td>328.39 / 638.3</td><td>70.4%</td><td>79.7%</td><td>48.9%</td><td>1.164x</td></tr>
+              <tr><td>18,000 ft (5,486 m)</td><td>-20.66 / 252.49</td><td>506.00</td><td>0.6981</td><td>0.5699</td><td>318.54 / 619.2</td><td>51.3%</td><td>65.6%</td><td>41.9%</td><td>1.325x</td></tr>
+              <tr><td>25,000 ft (7,620 m)</td><td>-34.53 / 238.62</td><td>376.01</td><td>0.5489</td><td>0.4481</td><td>309.67 / 601.9</td><td>37.5%</td><td>54.8%</td><td>36.2%</td><td>1.494x</td></tr>
+              <tr><td>36,089 ft (11,000 m)</td><td>-56.50 / 216.65</td><td>226.32</td><td>0.3639</td><td>0.2971</td><td>295.07 / 573.6</td><td>20.4%</td><td>40.2%</td><td>28.3%</td><td>1.835x</td></tr>
+              <tr><td>40,000 ft (12,192 m)</td><td>-56.50 / 216.65</td><td>187.54</td><td>0.3016</td><td>0.2462</td><td>295.07 / 573.6</td><td>14.6%</td><td>34.9%</td><td>25.3%</td><td>2.015x</td></tr>
+              <tr><td>50,000 ft (15,240 m)</td><td>-56.50 / 216.65</td><td>115.97</td><td>0.1865</td><td>0.1522</td><td>295.07 / 573.6</td><td>4.0%</td><td>24.4%</td><td>19.0%</td><td>2.563x</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="sec1-4">1.4 ระบบควบคุม 3 แกน อาการ Adverse Yaw และความสัมพันธ์ CG เทียบกับ CP และ Aerodynamic Center</h3>
+        <ul>
+          <li><strong>แกนเงย–ก้ม (Pitch Axis, แกน $Y$, อัตราเชิงมุม $q$):</strong> บังคับด้วย <strong>Elevator</strong> หรือ <strong>All-Moving Stabilator</strong> ที่แพนหางระดับ เพื่อปรับแรงกดหางลง (Tail Downforce) และเปลี่ยนแปลงมุมปะทะ $\alpha$ ของปีก</li>
+          <li><strong>แกนเอียง (Roll Axis, แกน $X$, อัตราเชิงมุม $p$):</strong> บังคับด้วย <strong>Ailerons</strong> ปลายปีกซ้าย–ขวาเคลื่อนที่สวนทางกัน ปีกฝั่งที่ Aileron กดลงเพื่อเพิ่มแรงยกจะสร้าง <strong>แรงต้านเหนี่ยวนำสูงกว่า</strong> ทำให้หัวเครื่องบินเบนออกนอกทิศทางเลี้ยว เรียกว่า <strong>Adverse Yaw</strong> จึงต้องใช้ Rudder กดช่วยเพื่อรักษาการเลี้ยวประสาน (Coordinated Turn)</li>
+          <li><strong>แกนหันซ้าย–ขวา (Yaw Axis, แกน $Z$, อัตราเชิงมุม $r$):</strong> บังคับด้วย <strong>Rudder</strong> ที่แพนหางดิ่งเพื่อคุมมุมไถลข้าง (Sideslip Angle, $\beta \approx 0$) แก้ Adverse Yaw และชดเชย Left-Turning Tendencies</li>
+        </ul>
+        <p>
+          <strong>การแยกแยะ Center of Pressure (CP) กับ Aerodynamic Center (AC):</strong> จุด <strong>CP ($x_{cp}$)</strong> คือจุดที่แรงอากาศพลศาสตร์ลัพธ์กระทำโดยไม่เกิดโมเมนต์ ($M_{cp} = 0$)
+          แต่สำหรับแพนอากาศที่มีความโค้ง ตำแหน่ง $x_{cp} = x_{ac} - \frac{C_{m,ac}}{C_L}\bar{c}$ จะเลื่อนตลอดเวลาตามมุมปะทะและพุ่งสู่ $\pm\infty$ เมื่อ $C_L \to 0$
+          จึงไม่เหมาะใช้ใน Flight Sim ในทางกลับกัน <strong>Aerodynamic Center ($x_{ac}$)</strong> คือจุดที่ $\frac{\partial C_m}{\partial \alpha} = 0$ ตั้งอยู่คงที่ราว $25\%$ ของคอร์ด ($0.25\bar{c}$)
+          ตลอดย่าน Subsonic เมื่อรวมปีก ลำตัว และแพนหางทั้งลำเข้าด้วยกัน จุด AC รวมเรียกว่า <strong>Neutral Point ($x_{np}$)</strong> เสถียรภาพสถิตตามยาววัดด้วย <strong>Static Margin ($SM$)</strong>:
+        </p>
+        <div class="eq-box">
+          $$SM = \frac{x_{np} - x_{cg}}{\bar{c}}, \qquad C_{m\alpha} = \frac{\partial C_m}{\partial \alpha} = -C_{L\alpha} \cdot SM$$
+        </div>
+        <p>
+          เมื่อ CG อยู่ด้านหน้า Neutral Point ($SM > 0, C_{m\alpha} < 0$) เครื่องบินจะมีเสถียรภาพสถิตเป็นบวก: <strong>Forward CG</strong> เพิ่มเสถียรภาพแต่ต้องใช้แรงกดหางลงมากขึ้น ทำให้ความเร็ว Stall สูงขึ้นและต้องออกแรงดึงคันบังคับมาก ส่วน <strong>Aft CG</strong> ลดแรงต้านทำให้บินเดินทางเร็วขึ้นแต่เสถียรภาพลดลง หาก CG อยู่หลัง $x_{np}$ ($SM < 0$) เช่นใน F-16 ที่ออกแบบเป็น <strong>Relaxed Static Stability (RSS)</strong> เพื่อความคล่องตัวระดับ $9\ g$ จำเป็นต้องใช้คอมพิวเตอร์ Fly-by-Wire รักษาสมดุลตลอดเวลา
+        </p>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section id="sec2">
+        <h2><span class="sec-num">2</span> เครื่องบินใบพัด (Propeller Aircraft: Piston และ Turboprop)</h2>
+
+        <h3 id="sec2-1">2.1 หลักการทำงานของใบพัดแบบ Rotating Airfoil และทฤษฎี Blade Element Momentum</h3>
+        <p>
+          ใบพัดเครื่องบินคือ <strong>ปีกที่หมุนรอบแกน (Rotating Twisted Wing)</strong> หน้าตัดใบพัดที่ระยะรัศมี $r$ เคลื่อนที่ผ่านอากาศด้วยความเร็วตั้งฉากกันสององค์ประกอบ คือ
+          ความเร็วแนวแกน $V_a = V_\infty(1 + a)$ และความเร็วแนวเส้นรอบวงจากการหมุน $V_t = \Omega r(1 - b) = 2\pi n r(1 - b)$
+          เนื่องจาก $\Omega r$ เพิ่มขึ้นเป็นเส้นตรงจากโคนสู่ปลาย มุมลมไหลเข้า $\phi(r) = \arctan\!\left(\frac{V_\infty(1+a)}{\Omega r(1-b)}\right)$ จึงชันมากที่โคนและลาดต่ำที่ปลาย
+          ใบพัดจึงต้องมี <strong>Blade Twist</strong> ให้มุมทางเรขาคณิต $\theta(r)$ ชันที่โคนและแบนลงไปทางปลายเพื่อรักษามุมปะทะ $\alpha(r) = \theta(r) - \phi(r)$ ให้อยู่ในย่าน $L/D$ สูงสุด
+          โดยระยะพิตช์ทางเรขาคณิตอ้างอิงที่ $75\%$ ของรัศมีคือ $GP = 2\pi r_{0.75}\tan\theta_{0.75}$
+        </p>
+        <div class="eq-box">
+          $$dT = B \cdot \frac{1}{2}\rho V_R^2 c \left(C_l \cos\phi - C_d \sin\phi\right) dr, \qquad dQ = B \cdot \frac{1}{2}\rho V_R^2 c \left(C_d \cos\phi + C_l \sin\phi\right) r\,dr$$
+          $$J = \frac{V_\infty}{n D}, \qquad C_T = \frac{T}{\rho n^2 D^4}, \qquad C_Q = \frac{Q}{\rho n^2 D^5}, \qquad C_P = 2\pi C_Q, \qquad \eta_p = J \frac{C_T}{C_P}$$
+        </div>
+        <p>
+          <strong>ใบพัดมุมคงที่ (Fixed-Pitch)</strong> เช่นใน Cessna 172S ให้ประสิทธิภาพสูงสุด (ราว $80\%\text{--}85\%$) ณ ค่า Advance Ratio ($J$) เดียวเท่านั้น
+          ส่วน <strong>ใบพัดความเร็วรอบคงที่ (Constant-Speed Propeller)</strong> ใช้ <strong>Propeller Governor</strong> หรือ <strong>PEC</strong> ปรับมุมพิตช์ $\theta_{0.75}$ อัตโนมัติด้วยไฮดรอลิก
+          เพื่อรักษาประสิทธิภาพสูง (สูงสุดถึงราว $87\%$) ตลอดทุกย่านความเร็ว เช่น ใบพัด 6 แฉก Hamilton Sundstrand 568F บน ATR 72-600 ที่ปรับมุมได้ตั้งแต่ $-19^\circ$ (Beta/Reverse) จนถึง $+78.5^\circ$ (Feather)
+        </p>
+
+        <h3 id="sec2-2">2.2 ความแตกต่างระหว่างเครื่องยนต์ลูกสูบ (Piston) และเครื่องยนต์เทอร์โบพร็อป (Turboprop)</h3>
+        <ul>
+          <li><strong>Piston Engine (เช่น Lycoming IO-360-L2A):</strong> ต่อเพลาข้อเหวี่ยงขับใบพัดโดยตรง ตอบสนองคันเร่งเร็ว แต่เนื่องจากแรงเสียดทานเชิงกลภายในไม่ได้ลดลงตามความสูง กำลังเพลาสูงสุดจึงลดลงเร็วกว่าความหนาแน่นอากาศตาม <strong>สมการ Gagg-Farrar</strong>:
+            <div class="eq-box">$$\frac{P_{\text{avail}}(h)}{P_{SL}} = \frac{\sigma - 0.117}{0.883} \approx 1.132\sigma - 0.132$$</div>
+          </li>
+          <li><strong>Free-Turbine Turboprop (เช่น P&amp;WC PT6A-60A, PW127M):</strong> แยกแกน <strong>Gas Generator ($N_1$)</strong> หมื่นกว่ารอบ/นาที ออกจาก <strong>Free Power Turbine ($N_2/N_p$)</strong> ที่ส่งกำลังผ่าน Reduction Gearbox ลงสู่ $1,200\text{--}1,700\ \text{RPM}$ มี 3 ลักษณะสำคัญสำหรับ Sim:
+            (1) <strong>Flat-Rating</strong> คงกำลังเพลาสูงสุดไว้ได้คงที่จนถึงจุด Kink Point ก่อนลดลงประมาณ $\sigma^{0.75}$,
+            (2) <strong>Residual Jet Thrust</strong> จากท่อไอเสียรวมเป็นค่า ESHP และ
+            (3) ความเฉื่อยการเร่งรอบ $N_1$ ร่วมกับย่าน <strong>Beta/Reverse</strong> สำหรับเบรกบนรันเวย์</li>
+        </ul>
+
+        <h3 id="sec2-3">2.3 ปรากฏการณ์เฉพาะตัวที่ต้องจำลองใน Sim: Left-Turning Tendencies และ Tip Mach Limit</h3>
+        <p>
+          สำหรับใบพัดมาตรฐานตะวันตกที่หมุนตามเข็มนาฬิกาเมื่อมองจากห้องนักบิน (CW) คู่มือ FAA-H-8083-25C จำแนก 4 ปรากฏการณ์ที่ผลักหัวเครื่องบินเบนซ้ายอย่างรุนแรงในสภาวะ <strong>กำลังสูง ความเร็วต่ำ และมุมปะทะสูง</strong>:
+        </p>
+        <ol>
+          <li><strong>Torque Reaction:</strong> แรงบิดปฏิกิริยา $Q_{\text{prop}} = P/\Omega$ บิดลำตัวเอียงซ้าย ($\Delta L_{\text{roll}} = -Q_{\text{prop}}$) และกดล้อหลักซ้ายบนรันเวย์เพิ่มแรงเสียดทานดึงหัวไปซ้าย</li>
+          <li><strong>P-Factor (Asymmetric Blade Effect):</strong> เมื่อ $\alpha > 0$ ใบพัดฝั่งขาลงด้านขวาตัดอากาศด้วยมุมปะทะและความเร็วสัมพัทธ์สูงกว่าฝั่งขาขึ้นด้านซ้าย ศูนย์แรงขับจึงเยื้องขวาสร้างโมเมนต์หันซ้าย ($\Delta N_{\text{yaw}} < 0$) และเป็นต้นเหตุของ <strong>Critical Engine</strong> (เครื่องยนต์ซ้าย) ในเครื่องบินสองเครื่องยนต์</li>
+          <li><strong>Spiraling Slipstream:</strong> กระแสลมหมุนเกลียวพันลำตัวพุ่งชน <strong>ด้านซ้ายของแพนหางดิ่ง</strong> ผลักหางไปขวาและบิดหัวหันซ้าย (รุนแรงที่ความเร็วต่ำและกำลังสูง)</li>
+          <li><strong>Gyroscopic Precession:</strong> โมเมนตัมเชิงมุม $\mathbf{H}_p = I_p \boldsymbol{\Omega}_p$ ก่อโมเมนต์ $\mathbf{M}_{\text{gyro}} = -\boldsymbol{\omega} \times \mathbf{H}_p$ แสดงผลล่วงหน้า $90^\circ$ ในทิศการหมุน เช่น การยกหางเครื่องบิน Tailwheel (ก้มหัว, $q < 0$) จะบิดหัวหันซ้ายทันที</li>
+        </ol>
+
+        <figure>
+          <svg viewBox="0 0 780 390" class="tech-svg" role="img" aria-label="Left-Turning Tendencies and Blade Twist">
+  <rect x="0" y="0" width="780" height="390" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="390" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">ปรากฏการณ์เบนซ้ายทั้ง 4 ประการ (CW Propeller จากห้องนักบิน) &amp; Blade Twist</text>
+
+  <g transform="translate(18, 42)">
+    <rect width="176" height="160" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="88" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">1. Torque Reaction</text>
+    <text x="88" y="34" text-anchor="middle" font-size="10" fill="#475569">Roll ซ้าย (ΔL = -Qprop)</text>
+    <line x1="28" y1="96" x2="148" y2="96" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="88" cy="96" r="16" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+    <line x1="88" y1="80" x2="88" y2="62" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 70 74 A 24 24 0 0 1 110 82" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+    <text x="128" y="72" font-size="9.5" font-weight="600" fill="#0284c7">Prop CW</text>
+    <path d="M 118 118 A 34 34 0 0 1 56 116" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrRed)"/>
+    <text x="88" y="148" text-anchor="middle" font-size="10" font-weight="600" fill="#dc2626">ลำตัวเอียงซ้าย (กดล้อซ้าย)</text>
+  </g>
+
+  <g transform="translate(206, 42)">
+    <rect width="176" height="160" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="88" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">2. P-Factor (α &gt; 0)</text>
+    <text x="88" y="34" text-anchor="middle" font-size="10" fill="#475569">Yaw ซ้าย (Asymmetric Thrust)</text>
+    <ellipse cx="88" cy="112" rx="18" ry="34" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+    <line x1="36" y1="74" x2="140" y2="74" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+    <line x1="56" y1="74" x2="56" y2="54" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrGray)"/>
+    <text x="34" y="64" font-size="9.5" fill="#475569">ขึ้น (T เล็ก)</text>
+    <line x1="120" y1="74" x2="120" y2="40" stroke="#dc2626" stroke-width="3.2" marker-end="url(#arrRed)"/>
+    <text x="148" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">ลง (T ใหญ่)</text>
+    <path d="M 102 108 Q 88 94 64 102" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
+    <text x="88" y="152" text-anchor="middle" font-size="10" font-weight="600" fill="#dc2626">ศูนย์แรงขับเยื้องขวา → หันซ้าย</text>
+  </g>
+
+  <g transform="translate(394, 42)">
+    <rect width="176" height="160" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="88" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">3. Spiraling Slipstream</text>
+    <text x="88" y="34" text-anchor="middle" font-size="10" fill="#475569">Yaw ซ้าย (เกลียวลมชนหาง)</text>
+    <path d="M 24 88 L 138 88 L 154 64 L 154 94 L 24 94 Z" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
+    <line x1="24" y1="68" x2="24" y2="114" stroke="#0f172a" stroke-width="3.5"/>
+    <path d="M 30 74 Q 46 112 62 74 T 94 74 T 126 74 Q 136 92 146 76" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="4,2"/>
+    <line x1="138" y1="74" x2="152" y2="74" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrRed)"/>
+    <text x="88" y="132" text-anchor="middle" font-size="9.5" fill="#0284c7">ลมหมุนเกลียวปะทะซ้ายแพนหางดิ่ง</text>
+    <text x="88" y="148" text-anchor="middle" font-size="10" font-weight="600" fill="#dc2626">ผลักหางไปขวา → หัวหันซ้าย</text>
+  </g>
+
+  <g transform="translate(582, 42)">
+    <rect width="180" height="160" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="90" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">4. Gyro Precession (90°)</text>
+    <text x="90" y="34" text-anchor="middle" font-size="10" fill="#475569">Mgyro = -ω × Hprop</text>
+    <circle cx="90" cy="92" r="34" fill="#eff6ff" stroke="#0284c7" stroke-width="2.2"/>
+    <circle cx="90" cy="58" r="5" fill="#f59e0b"/>
+    <text x="90" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">แรงกดขอบบน (ก้มหัว)</text>
+    <path d="M 96 60 A 32 32 0 0 1 122 86" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#arrBlue)"/>
+    <text x="118" y="70" font-size="9.5" font-weight="700" fill="#0284c7">+90°</text>
+    <circle cx="124" cy="92" r="5" fill="#dc2626"/>
+    <text x="132" y="96" font-size="9.5" font-weight="700" fill="#dc2626">ผลลัพธ์</text>
+    <text x="90" y="148" text-anchor="middle" font-size="10" font-weight="600" fill="#dc2626">ผลักขอบขวาหน้า → หันซ้าย</text>
+  </g>
+
+  <g transform="translate(18, 214)">
+    <rect width="744" height="160" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="372" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">หลักการบิดตัวของใบพัด (Blade Twist): รักษามุมปะทะ α(r) = θ(r) - φ(r) ให้เหมาะสมตลอดรัศมี</text>
+    <rect x="46" y="74" width="22" height="36" rx="4" fill="#334155"/>
+    <text x="57" y="126" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Hub (r=0)</text>
+    <line x1="68" y1="92" x2="680" y2="92" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4"/>
+
+    <g transform="translate(160, 92)">
+      <ellipse cx="0" cy="0" rx="28" ry="6" fill="#0284c7" transform="rotate(-48)"/>
+      <line x1="0" y1="0" x2="0" y2="-38" stroke="#10b981" stroke-width="2" marker-end="url(#arrGreen)"/>
+      <line x1="0" y1="0" x2="26" y2="0" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrAmber)"/>
+      <text x="0" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">โคนใบ (25% R)</text>
+      <text x="0" y="61" text-anchor="middle" font-size="9.5" fill="#475569">Ωr ต่ำ → φ ชัน → θ ชันมาก</text>
+    </g>
+
+    <g transform="translate(400, 92)">
+      <ellipse cx="0" cy="0" rx="30" ry="5.5" fill="#0284c7" transform="rotate(-24)"/>
+      <line x1="0" y1="0" x2="0" y2="-38" stroke="#10b981" stroke-width="2" marker-end="url(#arrGreen)"/>
+      <line x1="0" y1="0" x2="62" y2="0" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrAmber)"/>
+      <text x="0" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">สถานีอ้างอิง (75% R)</text>
+      <text x="0" y="61" text-anchor="middle" font-size="9.5" fill="#475569">GP = 2π·r₀.₇₅·tan(θ₀.₇₅)</text>
+    </g>
+
+    <g transform="translate(625, 92)">
+      <ellipse cx="0" cy="0" rx="30" ry="4.5" fill="#0284c7" transform="rotate(-12)"/>
+      <line x1="0" y1="0" x2="0" y2="-38" stroke="#10b981" stroke-width="2" marker-end="url(#arrGreen)"/>
+      <line x1="0" y1="0" x2="94" y2="0" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrAmber)"/>
+      <text x="0" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">ปลายใบ (100% R)</text>
+      <text x="0" y="61" text-anchor="middle" font-size="9.5" fill="#dc2626">Ωr สูงสุด → θ แบน (Mtip ≤ 0.85)</text>
+    </g>
+
+    <line x1="48" y1="42" x2="70" y2="42" stroke="#10b981" stroke-width="2.5"/>
+    <text x="76" y="46" font-size="10" fill="#047857">V∞ (ความเร็วบิน)</text>
+    <line x1="175" y1="42" x2="197" y2="42" stroke="#f59e0b" stroke-width="2.5"/>
+    <text x="203" y="46" font-size="10" fill="#b45309">Ωr (ความเร็วหมุนตามรัศมี)</text>
+  </g>
+
+  <defs>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/></marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/></marker>
+  </defs>
+</svg>
+          <figcaption>
+            <strong>รูปที่ 2.1:</strong> แผนภาพกลไก Left-Turning Tendencies ทั้ง 4 ประการสำหรับใบพัดหมุนตามเข็มนาฬิกา (CW) และหลักการบิดตัวของใบพัด (Blade Twist) เพื่อรักษามุมปะทะให้คงที่ตลอดความยาวรัศมี
+          </figcaption>
+        </figure>
+
+        <p>
+          <strong>Tip Mach Limit:</strong> ปลายใบพัดเคลื่อนที่ด้วยความเร็วลัพธ์แบบเกลียว $V_{\text{tip,hel}} = \sqrt{(\Omega R)^2 + V_\infty^2}$ และ $M_{\text{tip}} = V_{\text{tip,hel}}/a(h)$
+          ใบพัดโลหะถูกจำกัดที่ $M_{\text{tip}} \le 0.85$ (ใบพัดไม้ $\le 0.75$) และต้องต่ำกว่า $0.90$ เสมอเพื่อเลี่ยงคลื่นกระแทกปลายใบ
+          ตัวอย่างจริง: บน ATR 72-600 ที่ $275\ \text{KTAS}$ ระดับ FL200 หากคงรอบ 100% ($1,200\ \text{RPM}$) ค่า $M_{\text{tip}}$ จะแตะ $0.900$ จึงต้องลดรอบลงช่วงบินเดินทาง (เช่นที่ $82\%$ หรือ $984\ \text{RPM}$ ลดลงเหลือ $0.782$)
+          เช่นเดียวกับ King Air 350i ที่ $312\ \text{KTAS}$ ระดับ FL260 หากคงรอบ $1,700\ \text{RPM}$ ค่า $M_{\text{tip}}$ จะพุ่งถึง $0.929$
+        </p>
+
+        <h3 id="sec2-4">2.4 ชุดพารามิเตอร์อ้างอิงจริงสำหรับจำลอง 6-DOF (เครื่องบินใบพัด)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>พารามิเตอร์ (Parameter)</th>
+                <th>Cessna 172S Skyhawk SP (Piston)</th>
+                <th>Beechcraft King Air 350i / B300 (Turboprop)</th>
+                <th>ATR 72-600 / 72-212A (Regional Turboprop)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>MTOW</strong></td><td>1,157 kg (2,550 lb)</td><td>6,804 kg (15,000 lb; Ramp 6,849 kg)</td><td>22,800 kg basic / 23,000 kg opt. (50,265 / 50,705 lb)</td></tr>
+              <tr><td><strong>Empty / OEW</strong></td><td>754 kg (1,663 lb Standard Empty)</td><td>ไม่ระบุในเอกสาร Spec ตัดตอน (อ้างอิง Weighing Report)</td><td>13,450 kg (29,652 lb Typical OEW; 13,010 kg Tech Spec)</td></tr>
+              <tr><td><strong>Wing Span ($b$) / Area ($S$)</strong></td><td>11.00 m (36 ft 1 in) / 16.17 m² (174.0 ft²)</td><td>17.65 m (57 ft 11 in) / 28.80 m² (310.0 ft²)</td><td>27.05 m (88 ft 9 in) / 61.00 m² (657 ft²)</td></tr>
+              <tr><td><strong>Aspect Ratio ($AR$)</strong></td><td>7.48 (7.32 ในบางสเปก 172R)</td><td>10.82</td><td>12.00</td></tr>
+              <tr><td><strong>Wing Loading ($W/S$ @ MTOW)</strong></td><td>71.6 kg/m² (14.66 lb/ft²; POH 14.7)</td><td>236.2 kg/m² (48.4 lb/ft²)</td><td>377.0 kg/m² (77.2 lb/ft² @ 23,000 kg)</td></tr>
+              <tr><td><strong>Airfoil</strong></td><td>Modified NACA 2412</td><td>ไม่ระบุรหัสใน Spec (ปีกตรง Dual-Spar + Winglet)</td><td>NACA 43018 (root) – NACA 43013 (tip)</td></tr>
+              <tr><td><strong>Powerplant</strong></td><td>1 × Lycoming IO-360-L2A, 180 BHP (134.2 kW) @ 2,700 RPM</td><td>2 × P&amp;WC PT6A-60A, Flat-rated 1,050 SHP (783 kW) ต่อเครื่อง</td><td>2 × P&amp;WC PW127M/XT, TO 2,475 SHP (1,846 kW) / OEI 2,750 SHP</td></tr>
+              <tr><td><strong>Propeller &amp; RPM</strong></td><td>McCauley 2 แฉก Fixed-Pitch, $D=1.930$ m (76 in), 2,700 RPM</td><td>2 × Hartzell 4 แฉก CS, $D=2.667$ m (105 in), 1,700 RPM max</td><td>2 × Hamilton Sundstrand 568F 6 แฉก, $D=3.93$ m, 1,200 RPM (100%)</td></tr>
+              <tr><td><strong>Static Tip Speed (SL)</strong></td><td>272.9 m/s ($M = 0.802$)</td><td>237.4 m/s ($M = 0.698$)</td><td>246.9 m/s ($M = 0.726$)</td></tr>
+              <tr><td><strong>Stall ($V_{S0}$ / $V_{S1}$)</strong></td><td>40 / 48 KIAS (48 / 53 KCAS; $C_{L,\max}\approx 1.88 / 1.54$)</td><td>81 KIAS (Full) / 89 (App) / 96 KIAS (Clean)</td><td>$V_{REF}=113$ KIAS (บ่งชี้ $V_{S0}\approx 87$ KIAS), $V_{2,\min}=116$ KCAS</td></tr>
+              <tr><td><strong>Cruise / Limit ($V_{MO}/V_{NE}$)</strong></td><td>Cruise 124 KTAS (8,500 ft) / $V_{NE}=163$ KIAS</td><td>Max Cruise 312 KTAS (FL260) / $V_{MO}=263$ KIAS, $M_{MO}=0.58$</td><td>Max Cruise 275 KTAS (510 km/h)</td></tr>
+              <tr><td><strong>Service Ceiling</strong></td><td>14,000 ft (4,267 m)</td><td>35,000 ft (10,668 m)</td><td>25,000 ft (7,620 m — อ้างอิงตระกูล ATR 72-212)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section id="sec3">
+        <h2><span class="sec-num">3</span> เครื่องบินเจ็ท (Jet Aircraft: Turbojet และ Turbofan)</h2>
+
+        <h3 id="sec3-1">3.1 วัฏจักร Brayton และความต่างเชิงประสิทธิภาพตาม Bypass Ratio</h3>
+        <p>
+          เครื่องยนต์กังหันแก๊สทำงานบน <strong>วัฏจักรเบรย์ตันแบบเปิด (Open Brayton Cycle)</strong> ผ่าน 5 ขั้นตอนต่อเนื่อง:
+          <strong>Intake/Diffuser</strong> $\to$ <strong>Compressor</strong> (อัตราส่วนอัด $r_p$) $\to$ <strong>Combustor</strong> (เผาไหม้ความดันเกือบคงที่)
+          $\to$ <strong>Turbine</strong> $\to$ <strong>Nozzle</strong> (เร่งแก๊สออกที่ความเร็ว $V_e$)
+          ประสิทธิภาพรวมคือ $\eta_o = \eta_{\text{th}} \cdot \eta_p$:
+        </p>
+        <div class="eq-box">
+          $$\eta_{\text{th,ideal}} = 1 - \frac{1}{r_p^{(\gamma-1)/\gamma}}, \qquad F_{\text{net}} = \dot{m}_e V_e - \dot{m}_0 V_0 + (p_e - p_0)A_e, \qquad \eta_p \approx \frac{2}{1 + V_e/V_0}$$
+        </div>
+        <p>
+          เนื่องจากแรงขับแปรผันตาม $\dot{m}(V_e - V_0)$ แต่การสูญเสียพลังงานจลน์ในไอเสียแปรผันตาม $(V_e - V_0)^2$ การผลักมวลอากาศจำนวนมากให้มีความเร็วเพิ่มเพียงเล็กน้อยจึงประหยัดเชื้อเพลิงและเงียบกว่ามาก ดัชนีแยกประเภทคือ <strong>Bypass Ratio ($BPR = \dot{m}_{\text{bypass}}/\dot{m}_{\text{core}}$)</strong>:
+        </p>
+        <ul>
+          <li><strong>Turbojet ($BPR = 0$):</strong> อากาศทั้งหมดผ่านแกนกลาง เหมาะกับความเร็วเหนือเสียง แต่ $\eta_p$ ต่ำในย่าน Subsonic เสียงดัง และ TSFC สูง ($\approx 0.8\text{--}0.9\ \text{lbm/(lbf}\cdot\text{h)}$)</li>
+          <li><strong>Low-Bypass Turbofan ($BPR \approx 0.3\text{--}1.0$):</strong> มาตรฐานเครื่องบินขับไล่ (P&amp;W F100-PW-229 $BPR=0.36$; GE F110-GE-129 $BPR=0.76$) รองรับ <strong>Afterburner</strong> ที่เพิ่มแรงขับฉับพลันราว $64\%\text{--}72\%$ แต่แลกกับ TSFC ที่พุ่งขึ้นกว่า $2.5$ เท่า (เช่น $0.76 \to 1.94$ ใน F100-PW-229)</li>
+          <li><strong>High-Bypass Turbofan ($BPR \approx 5\text{--}12.5$):</strong> มาตรฐานเครื่องบินโดยสาร (CFM56-7B $5.1\text{--}5.5$; CFM LEAP-1A $11:1$; PW1100G GTF $12.5:1$) แรงขับกว่า $75\%$ มาจากพัดลมบายพาส ลด TSFC เหลือราว $0.4\text{--}0.5\ \text{lbm/(lbf}\cdot\text{h)}$</li>
+        </ul>
+
+        <h3 id="sec3-2">3.2 พฤติกรรมสำคัญสำหรับ Sim: Thrust Lapse และ Throttle Spool-up Lag</h3>
+        <p>
+          <strong>1) Thrust Lapse ตามความสูงและเลขมัค (Mattingly Model):</strong> สำหรับเครื่องบินโดยสาร High-Bypass Turbofan สมการกะทัดรัดที่สะท้อนผลของ Ram Drag ($\dot{m}_0 V_0$) บนพัดลมบายพาสได้อย่างแม่นยำคือ:
+        </p>
+        <div class="eq-box">
+          $$\frac{T_{\max}(h, M)}{T_{SL,0}} = \left[0.568 + 0.25(1.2 - M)^3\right] \sigma^{0.6}$$
+        </div>
+        <p>
+          ที่ความเร็ว Mach $0.78$ บนระดับโทรโพพอส ($36,089\ \text{ft}$) แรงขับสูงสุดจะเหลือ $28.3\%$ ของแรงขับสถิตระดับน้ำทะเล (A320neo ลดจาก $241.3\ \text{kN}$ เหลือ $\approx 68.3\ \text{kN}$ สมดุลกับแรงต้านบินเดินทาง)
+          ต่างจากเครื่องยนต์ขับไล่ Low-Bypass ที่ได้ประโยชน์จาก <strong>Ram Pressure Recovery</strong> ทำให้แรงขับสามารถเพิ่มขึ้นตามเลขมัคในโหมดความเร็วสูงได้
+          ส่วนอัตราการเผาผลาญเชื้อเพลิงประมาณด้วย $\text{TSFC} = (0.45 + 0.54M_0)\sqrt{\theta}$ (High-Bypass) และ $(0.90 + 0.30M_0)\sqrt{\theta}$ (Low-Bypass Dry)
+        </p>
+        <p>
+          <strong>2) Throttle Spool-up Lag:</strong> แกนหมุน $N_1/N_2$ มีความเฉื่อยสูงและถูกจำกัดการฉีดเชื้อเพลิงโดย FADEC เพื่อรักษา Compressor Surge Margin ($\gtrsim 14\%$)
+          ข้อกำหนด <strong>14 CFR / FAR 33.73</strong> บังคับให้เครื่องยนต์เร่งจาก Flight Idle ($15\%$) สู่ $95\%$ ของแรงขับ Go-around ภายใน <strong>ไม่เกิน 5 วินาที</strong>
+          ใน 6-DOF Sim จำลองด้วย <strong>First-Order Nonlinear Lag Model (Stevens &amp; Lewis)</strong>:
+        </p>
+        <div class="eq-box">
+          $$\dot{P}_a = \frac{1}{\tau(P_a, P_c)} \left(P_c - P_a\right)$$
+        </div>
+        <p>
+          โดยค่าคงที่เวลา $\tau(P_a, P_c)$ ช้ามากเมื่ออยู่ใกล้รอบเดินเบา (Idle) และเร่งเร็วขึ้นเมื่อรอบเครื่องอยู่เหนือระดับกำลังกลาง พฤติกรรมนี้ทำให้จังหวะ Go-around จาก Idle เครื่องบินจะยังคงจมลงต่ออีกหลายวินาทีก่อนแรงขับมาเต็มกำลัง
+        </p>
+
+        <h3 id="sec3-3">3.3 ปีกลู่หลัง (Swept Wing) และปรากฏการณ์อากาศพลศาสตร์ความเร็วใกล้เสียง (Transonic Aerodynamics)</h3>
+        <p>
+          เมื่อเร่งความเร็วเข้าใกล้เสียง อากาศเหนือหลังปีกแตะ $M_{\text{local}} = 1.0$ ณ <strong>Critical Mach Number ($M_{crit}$)</strong> และเกิดคลื่นกระแทกตั้งฉากก่อ <strong>Wave Drag</strong> จนถึง <strong>Drag Divergence Mach Number ($M_{dd}$)</strong> ($\partial C_D / \partial M = 0.1$)
+          <strong>ปีกลู่หลัง (Swept Wing)</strong> มุม $\Lambda$ ชะลอ $M_{crit}$ เพราะปีกตอบสนองต่อองค์ประกอบความเร็วตั้งฉากขอบหน้า ($M_n = M_\infty \cos\Lambda$) เป็นหลัก แต่แลกกับแรงยกความเร็วต่ำลดลงและอาการ <strong>Tip Stall</strong> (ก่ออาการ Pitch-up)
+          สำหรับ 6-DOF Sim ใช้ <strong>Extended Korn Equation</strong> ($\kappa_A = 0.87$ สำหรับแพนอากาศรุ่นเก่า และ $0.95$ สำหรับ <strong>Supercritical Airfoil</strong>) ร่วมกับ <strong>Lock's Fourth-Power Law</strong>:
+        </p>
+        <div class="eq-box">
+          $$M_{dd} = \frac{\kappa_A}{\cos\Lambda} - \frac{t/c}{\cos^2\Lambda} - \frac{c_l}{10\cos^3\Lambda}, \qquad M_{crit} \approx M_{dd} - 0.1077$$
+          $$C_{D,\text{wave}} = \begin{cases} 0, & M \le M_{crit} \\ 20 \left(M - M_{crit}\right)^4, & M > M_{crit} \end{cases}$$
+        </div>
+        <p>
+          <strong>Mach Tuck (อาการหัวปักความเร็วใกล้เสียง):</strong> เกิดเมื่อบินเลย $M_{crit}$ จาก 3 กลไกซ้อนทับ ได้แก่ (1) คลื่นกระแทกเลื่อนถอยหลังทำให้จุด Aerodynamic Center เคลื่อนไปด้านหลังเพิ่มแขนโมเมนต์ก้มหัว,
+          (2) การแยกตัวของกระแสอากาศลดแรงยกปีกและลด Downwash ที่พัดโดนแพนหางระดับทำให้แรงกดหางลดลง และ (3) คลื่นกระแทกลดประสิทธิภาพ Elevator จึงต้องมีระบบ <strong>Mach Trim</strong> ในเครื่องบินโดยสารและ <strong>All-Moving Stabilator</strong> ในเครื่องบินขับไล่
+        </p>
+
+        <figure>
+          <svg viewBox="0 0 760 480" class="tech-svg" role="img" aria-label="Wave Drag and Jet Engine Thrust Comparison">
+  <rect x="0" y="0" width="760" height="480" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="380.0" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">แรงต้านคลื่น (Wave Drag) ตามสมการ Korn &amp; Lock (t/c = 0.115, cl = 0.50)</text>
+  <line x1="68.0" y1="36" x2="68.0" y2="212" stroke="#e2e8f0" stroke-width="1" /><text x="68.0" y="228" text-anchor="middle" font-size="10.5" font-weight="400" fill="#475569">0.55</text><line x1="162.6" y1="36" x2="162.6" y2="212" stroke="#e2e8f0" stroke-width="1" /><text x="162.6" y="228" text-anchor="middle" font-size="10.5" font-weight="400" fill="#475569">0.60</text><line x1="257.1" y1="36" x2="257.1" y2="212" stroke="#e2e8f0" stroke-width="1" /><text x="257.1" y="228" text-anchor="middle" font-size="10.5" font-weight="400" fill="#475569">0.65</text><line x1="351.7" y1="36" x2="351.7" y2="212" stroke="#e2e8f0" stroke-width="1" /><text x="351.7" y="228" text-anchor="middle" font-size="10.5" font-weight="400" fill="#475569">0.70</text><line x1="446.3" y1="36" x2="446.3" y2="212" stroke="#e2e8f0" stroke-width="1" /><text x="446.3" y="228" text-anchor="middle" font-size="10.5" font-weight="400" fill="#475569">0.75</text><line x1="503.0" y1="36" x2="503.0" y2="212" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="4,3"/><text x="503.0" y="228" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">0.78</text><line x1="578.7" y1="36" x2="578.7" y2="212" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="4,3"/><text x="578.7" y="228" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3aed">0.82</text><line x1="635.4" y1="36" x2="635.4" y2="212" stroke="#e2e8f0" stroke-width="1" /><text x="635.4" y="228" text-anchor="middle" font-size="10.5" font-weight="400" fill="#475569">0.85</text><line x1="730.0" y1="36" x2="730.0" y2="212" stroke="#e2e8f0" stroke-width="1" /><text x="730.0" y="228" text-anchor="middle" font-size="10.5" font-weight="400" fill="#475569">0.90</text><line x1="68" y1="212.0" x2="730" y2="212.0" stroke="#e2e8f0" stroke-width="1"/><text x="60" y="216.0" text-anchor="end" font-size="10.5" fill="#475569">0.00</text><line x1="68" y1="176.8" x2="730" y2="176.8" stroke="#e2e8f0" stroke-width="1"/><text x="60" y="180.8" text-anchor="end" font-size="10.5" fill="#475569">0.01</text><line x1="68" y1="141.6" x2="730" y2="141.6" stroke="#e2e8f0" stroke-width="1"/><text x="60" y="145.6" text-anchor="end" font-size="10.5" fill="#475569">0.02</text><line x1="68" y1="106.4" x2="730" y2="106.4" stroke="#e2e8f0" stroke-width="1"/><text x="60" y="110.4" text-anchor="end" font-size="10.5" fill="#475569">0.03</text><line x1="68" y1="71.2" x2="730" y2="71.2" stroke="#e2e8f0" stroke-width="1"/><text x="60" y="75.2" text-anchor="end" font-size="10.5" fill="#475569">0.04</text><line x1="68" y1="36.0" x2="730" y2="36.0" stroke="#e2e8f0" stroke-width="1"/><text x="60" y="40.0" text-anchor="end" font-size="10.5" fill="#475569">0.05</text>
+  <path d="M 68.0,212.0 L 72.7,212.0 L 77.5,212.0 L 82.2,212.0 L 86.9,212.0 L 91.6,212.0 L 96.4,212.0 L 101.1,212.0 L 105.8,212.0 L 110.6,212.0 L 115.3,212.0 L 120.0,212.0 L 124.7,212.0 L 129.5,212.0 L 134.2,212.0 L 138.9,212.0 L 143.7,212.0 L 148.4,212.0 L 153.1,212.0 L 157.8,212.0 L 162.6,212.0 L 167.3,212.0 L 172.0,212.0 L 176.8,212.0 L 181.5,212.0 L 186.2,212.0 L 190.9,212.0 L 195.7,212.0 L 200.4,212.0 L 205.1,212.0 L 209.9,212.0 L 214.6,211.9 L 219.3,211.9 L 224.0,211.9 L 228.8,211.9 L 233.5,211.8 L 238.2,211.8 L 243.0,211.7 L 247.7,211.6 L 252.4,211.6 L 257.1,211.5 L 261.9,211.3 L 266.6,211.2 L 271.3,211.1 L 276.1,210.9 L 280.8,210.7 L 285.5,210.5 L 290.2,210.3 L 295.0,210.0 L 299.7,209.7 L 304.4,209.4 L 309.2,209.1 L 313.9,208.7 L 318.6,208.3 L 323.3,207.8 L 328.1,207.3 L 332.8,206.8 L 337.5,206.2 L 342.3,205.6 L 347.0,204.9 L 351.7,204.2 L 356.4,203.4 L 361.2,202.5 L 365.9,201.6 L 370.6,200.6 L 375.4,199.6 L 380.1,198.5 L 384.8,197.3 L 389.5,196.0 L 394.3,194.7 L 399.0,193.3 L 403.7,191.8 L 408.5,190.2 L 413.2,188.5 L 417.9,186.7 L 422.6,184.8 L 427.4,182.8 L 432.1,180.7 L 436.8,178.5 L 441.6,176.1 L 446.3,173.7 L 451.0,171.1 L 455.7,168.4 L 460.5,165.6 L 465.2,162.6 L 469.9,159.5 L 474.7,156.3 L 479.4,152.9 L 484.1,149.3 L 488.8,145.6 L 493.6,141.8 L 498.3,137.7 L 503.0,133.5 L 507.8,129.1 L 512.5,124.6 L 517.2,119.8 L 521.9,114.9 L 526.7,109.7 L 531.4,104.4 L 536.1,98.9 L 540.9,93.1 L 545.6,87.1 L 550.3,80.9 L 555.0,74.5 L 559.8,67.8 L 564.5,61.0 L 569.2,53.8 L 574.0,46.4 L 578.7,38.8 L 583.4,36.0" fill="none" stroke="#dc2626" stroke-width="2.6"/><path d="M 68.0,212.0 L 72.7,212.0 L 77.5,212.0 L 82.2,212.0 L 86.9,212.0 L 91.6,212.0 L 96.4,212.0 L 101.1,212.0 L 105.8,212.0 L 110.6,212.0 L 115.3,212.0 L 120.0,212.0 L 124.7,212.0 L 129.5,212.0 L 134.2,212.0 L 138.9,212.0 L 143.7,212.0 L 148.4,212.0 L 153.1,212.0 L 157.8,212.0 L 162.6,212.0 L 167.3,212.0 L 172.0,212.0 L 176.8,212.0 L 181.5,212.0 L 186.2,212.0 L 190.9,212.0 L 195.7,212.0 L 200.4,212.0 L 205.1,212.0 L 209.9,212.0 L 214.6,212.0 L 219.3,212.0 L 224.0,212.0 L 228.8,212.0 L 233.5,212.0 L 238.2,212.0 L 243.0,212.0 L 247.7,212.0 L 252.4,212.0 L 257.1,212.0 L 261.9,212.0 L 266.6,212.0 L 271.3,212.0 L 276.1,212.0 L 280.8,212.0 L 285.5,212.0 L 290.2,212.0 L 295.0,212.0 L 299.7,212.0 L 304.4,211.9 L 309.2,211.9 L 313.9,211.9 L 318.6,211.9 L 323.3,211.8 L 328.1,211.8 L 332.8,211.7 L 337.5,211.6 L 342.3,211.6 L 347.0,211.5 L 351.7,211.4 L 356.4,211.2 L 361.2,211.1 L 365.9,210.9 L 370.6,210.7 L 375.4,210.5 L 380.1,210.3 L 384.8,210.1 L 389.5,209.8 L 394.3,209.5 L 399.0,209.1 L 403.7,208.7 L 408.5,208.3 L 413.2,207.9 L 417.9,207.4 L 422.6,206.9 L 427.4,206.3 L 432.1,205.7 L 436.8,205.0 L 441.6,204.2 L 446.3,203.5 L 451.0,202.6 L 455.7,201.7 L 460.5,200.7 L 465.2,199.7 L 469.9,198.6 L 474.7,197.4 L 479.4,196.2 L 484.1,194.8 L 488.8,193.4 L 493.6,191.9 L 498.3,190.3 L 503.0,188.6 L 507.8,186.9 L 512.5,185.0 L 517.2,183.0 L 521.9,180.9 L 526.7,178.7 L 531.4,176.4 L 536.1,174.0 L 540.9,171.4 L 545.6,168.7 L 550.3,165.9 L 555.0,163.0 L 559.8,159.9 L 564.5,156.6 L 569.2,153.3 L 574.0,149.7 L 578.7,146.0 L 583.4,142.2 L 588.1,138.2 L 592.9,134.0 L 597.6,129.6 L 602.3,125.1 L 607.1,120.3 L 611.8,115.4 L 616.5,110.3 L 621.2,105.0 L 626.0,99.5 L 630.7,93.7 L 635.4,87.8 L 640.2,81.6 L 644.9,75.2 L 649.6,68.6 L 654.3,61.7 L 659.1,54.6 L 663.8,47.2 L 668.5,39.6 L 673.3,36.0" fill="none" stroke="#f59e0b" stroke-width="2.6"/><path d="M 68.0,212.0 L 72.7,212.0 L 77.5,212.0 L 82.2,212.0 L 86.9,212.0 L 91.6,212.0 L 96.4,212.0 L 101.1,212.0 L 105.8,212.0 L 110.6,212.0 L 115.3,212.0 L 120.0,212.0 L 124.7,212.0 L 129.5,212.0 L 134.2,212.0 L 138.9,212.0 L 143.7,212.0 L 148.4,212.0 L 153.1,212.0 L 157.8,212.0 L 162.6,212.0 L 167.3,212.0 L 172.0,212.0 L 176.8,212.0 L 181.5,212.0 L 186.2,212.0 L 190.9,212.0 L 195.7,212.0 L 200.4,212.0 L 205.1,212.0 L 209.9,212.0 L 214.6,212.0 L 219.3,212.0 L 224.0,212.0 L 228.8,212.0 L 233.5,212.0 L 238.2,212.0 L 243.0,212.0 L 247.7,212.0 L 252.4,212.0 L 257.1,212.0 L 261.9,212.0 L 266.6,212.0 L 271.3,212.0 L 276.1,212.0 L 280.8,212.0 L 285.5,212.0 L 290.2,212.0 L 295.0,212.0 L 299.7,212.0 L 304.4,212.0 L 309.2,212.0 L 313.9,212.0 L 318.6,212.0 L 323.3,212.0 L 328.1,212.0 L 332.8,212.0 L 337.5,212.0 L 342.3,212.0 L 347.0,212.0 L 351.7,212.0 L 356.4,212.0 L 361.2,212.0 L 365.9,212.0 L 370.6,212.0 L 375.4,212.0 L 380.1,212.0 L 384.8,212.0 L 389.5,212.0 L 394.3,212.0 L 399.0,212.0 L 403.7,212.0 L 408.5,212.0 L 413.2,212.0 L 417.9,212.0 L 422.6,212.0 L 427.4,212.0 L 432.1,212.0 L 436.8,212.0 L 441.6,212.0 L 446.3,212.0 L 451.0,212.0 L 455.7,212.0 L 460.5,212.0 L 465.2,212.0 L 469.9,211.9 L 474.7,211.9 L 479.4,211.9 L 484.1,211.9 L 488.8,211.8 L 493.6,211.8 L 498.3,211.7 L 503.0,211.7 L 507.8,211.6 L 512.5,211.5 L 517.2,211.4 L 521.9,211.3 L 526.7,211.1 L 531.4,211.0 L 536.1,210.8 L 540.9,210.6 L 545.6,210.4 L 550.3,210.1 L 555.0,209.9 L 559.8,209.6 L 564.5,209.2 L 569.2,208.9 L 574.0,208.5 L 578.7,208.0 L 583.4,207.5 L 588.1,207.0 L 592.9,206.5 L 597.6,205.8 L 602.3,205.2 L 607.1,204.5 L 611.8,203.7 L 616.5,202.9 L 621.2,202.0 L 626.0,201.0 L 630.7,200.0 L 635.4,198.9 L 640.2,197.8 L 644.9,196.6 L 649.6,195.3 L 654.3,193.9 L 659.1,192.4 L 663.8,190.8 L 668.5,189.2 L 673.3,187.4 L 678.0,185.6 L 682.7,183.6 L 687.4,181.6 L 692.2,179.4 L 696.9,177.1 L 701.6,174.7 L 706.4,172.2 L 711.1,169.6 L 715.8,166.8 L 720.5,163.9 L 725.3,160.8 L 730.0,157.7" fill="none" stroke="#0284c7" stroke-width="2.6"/>
+  <text x="499.0" y="50" text-anchor="end" font-size="10" font-weight="700" fill="#0369a1">Cruise M 0.78</text>
+  <text x="582.7" y="50" font-size="10" font-weight="700" fill="#7c3aed">MMO 0.82</text>
+  <rect x="76" y="58" width="275" height="62" rx="6" fill="#ffffff" fill-opacity="0.93" stroke="#cbd5e1"/>
+  <line x1="84" y1="72" x2="104" y2="72" stroke="#dc2626" stroke-width="2.6"/>
+  <text x="110" y="76" font-size="10" fill="#0f172a">ปีกตรง ดั้งเดิม (Λ=0°, κA=0.87) → Mcrit=0.597</text>
+  <line x1="84" y1="90" x2="104" y2="90" stroke="#f59e0b" stroke-width="2.6"/>
+  <text x="110" y="94" font-size="10" fill="#0f172a">ปีกลู่ 25° ดั้งเดิม (κA=0.87) → Mcrit=0.645</text>
+  <line x1="84" y1="108" x2="104" y2="108" stroke="#0284c7" stroke-width="2.6"/>
+  <text x="110" y="112" font-size="10" font-weight="700" fill="#0369a1">ปีกลู่ 25° Supercritical (A320neo) → Mcrit=0.733</text>
+  <text x="399.0" y="246" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">Mach Number (M)</text>
+  <text x="18" y="124.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b" transform="rotate(-90 18 124.0)">CD,wave</text>
+
+  <line x1="24" y1="258" x2="736" y2="258" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+  <text x="380.0" y="278" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">เปรียบเทียบแรงขับสถิตระดับน้ำทะเล (kN) และ Bypass Ratio ต่อ 1 เครื่องยนต์</text>
+  <text x="215" y="308" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">CFM LEAP-1A26 (A320neo)</text><rect x="225" y="290" width="353.8" height="28" rx="4" fill="#0284c7"/><text x="586.8" y="308" font-size="11" font-weight="700" fill="#0284c7">120.6 kN</text><text x="235" y="308" font-size="10.5" font-weight="600" fill="#ffffff">BPR 11.0:1</text><text x="215" y="350" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">CFM56-7B27 (B737-800)</text><rect x="225" y="332" width="356.1" height="28" rx="4" fill="#0ea5e9"/><text x="589.1" y="350" font-size="11" font-weight="700" fill="#0ea5e9">121.4 kN</text><text x="235" y="350" font-size="10.5" font-weight="600" fill="#ffffff">BPR 5.1:1</text><text x="215" y="392" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">GE F110-GE-129 (Dry)</text><rect x="225" y="374" width="223.8" height="28" rx="4" fill="#f59e0b"/><text x="456.8" y="392" font-size="11" font-weight="700" fill="#f59e0b">76.3 kN</text><text x="235" y="392" font-size="10.5" font-weight="600" fill="#ffffff">BPR 0.76:1</text><text x="215" y="434" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">GE F110-GE-129 (Afterburner)</text><rect x="225" y="416" width="384.9" height="28" rx="4" fill="#dc2626"/><text x="617.9" y="434" font-size="11" font-weight="700" fill="#dc2626">131.2 kN</text><text x="235" y="434" font-size="10.5" font-weight="600" fill="#ffffff">BPR 0.76:1 + AB</text>
+</svg>
+          <figcaption>
+            <strong>รูปที่ 3.1:</strong> (บน) ผลของปีกลู่หลัง $25^\circ$ และแพนอากาศ Supercritical ต่อแรงต้านคลื่นตามสมการ Korn &amp; Lock ที่ Mach 0.78 ช่วยลด $C_{D,\text{wave}}$ จาก $0.0224$ เหลือเพียง $\approx 0.0001$
+            (ล่าง) เปรียบเทียบแรงขับสถิตระดับน้ำทะเล (kN) และ Bypass Ratio ของเครื่องยนต์พาณิชย์เทียบกับเครื่องบินขับไล่
+          </figcaption>
+        </figure>
+
+        <h3 id="sec3-4">3.4 ชุดพารามิเตอร์อ้างอิงจริงสำหรับจำลอง 6-DOF (เครื่องบินเจ็ท)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>พารามิเตอร์ (Parameter)</th>
+                <th>Airbus A320neo (A320-251N)</th>
+                <th>Boeing 737-800 (737NG)</th>
+                <th>F-16C Block 50 / NASA TP-1538 (Fighter)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>MTOW</strong></td><td>79,000 kg (174,165–174,200 lb)</td><td>79,015 kg (174,200 lb)</td><td>19,200 kg (42,300 lb; TP-1538 Sim Ref: 9,299 kg / 20,500 lb)</td></tr>
+              <tr><td><strong>OEW / Empty</strong></td><td>44,300 kg (ฐานข้อมูลทุติยภูมิ)</td><td>41,412 kg (91,300 lb OEW)</td><td>8,570 kg (18,900 lb Empty)</td></tr>
+              <tr><td><strong>Wing Span ($b$) / Area ($S$)</strong></td><td>35.80 m / 122.4–122.6 m² (1,318 ft²)</td><td>35.79 m (w/ winglets; 34.32 m std) / ~124.6 m²</td><td>9.96 m (TP-1538 ref 30.0 ft) / 27.87 m² (300 ft²)</td></tr>
+              <tr><td><strong>Aspect Ratio / Sweep ($\Lambda$)</strong></td><td>$AR = 10.47$ / $\Lambda = 25.0^\circ$</td><td>$AR = 9.45$ (std) / ไม่ระบุมุมลู่ใน Spec ตัดตอน</td><td>$AR = 3.00$ / $\Lambda_{LE} = 40.0^\circ$, $\bar{c} = 3.45$ m (11.32 ft)</td></tr>
+              <tr><td><strong>Wing Loading ($W/S$)</strong></td><td>645.4 kg/m² (132.2 lb/ft² @ MTOW)</td><td>634.1 kg/m² (129.9 lb/ft² @ MTOW)</td><td>333.6 kg/m² (@ 20,500 lb) / 688.9 kg/m² (@ MTOW)</td></tr>
+              <tr><td><strong>Airfoil</strong></td><td>Supercritical Airfoil ($\kappa_A \approx 0.95$)</td><td>ไม่ระบุรหัสใน Spec ตัดตอน (ออกแบบ $M_{MO}=0.82$)</td><td>NACA 64A204 (root &amp; tip, หนา 4%)</td></tr>
+              <tr><td><strong>Engine &amp; BPR</strong></td><td>2 × CFM LEAP-1A26 ($BPR = 11:1$, OPR 40:1)</td><td>2 × CFM56-7B26/27 ($BPR = 5.1\text{--}5.5:1$)</td><td>1 × GE F110-GE-129 ($BPR = 0.76:1$, OPR 30.7:1)</td></tr>
+              <tr><td><strong>Static Thrust (SL)</strong></td><td>120.64 kN (27,120 lbf) ต่อเครื่อง; รวม 241.3 kN</td><td>117.0–121.4 kN (26,300–27,300 lbf) ต่อเครื่อง</td><td>Dry 76.3 kN (17,155 lbf) / Full AB 131.2 kN (29,500 lbf)</td></tr>
+              <tr><td><strong>Thrust-to-Weight ($T/W$)</strong></td><td>0.311 (@ MTOW)</td><td>0.302–0.313 (@ MTOW)</td><td>0.84 (Dry) / 1.44 (AB @ 20,500 lb); ~1.10 (@ 26,500 lb)</td></tr>
+              <tr><td><strong>Stall / $V_{REF}$ / Cruise</strong></td><td>Clean Stall ~170 kt (@ MLW) / $V_{REF}$ ~131.5–139 kt / Cruise M 0.78 (~454 KTAS)</td><td>Ref Stall ~130 kt / $V_{REF}$ 125–155 kt / Cruise 452–453 KTAS (FL390)</td><td>Max Speed M 2.05 @ 40,000 ft (clean) / M 1.2 @ SL</td></tr>
+              <tr><td><strong>$V_{MO}/M_{MO}$ &amp; Ceiling</strong></td><td>350 KIAS / M 0.82 / Ceiling 39,800 ft (12,130 m)</td><td>340 KCAS / M 0.82 / Ceiling 41,000 ft (12,497 m)</td><td>+9.0 g Limit / Ceiling 50,000+ ft (15,240+ m)</td></tr>
+              <tr><td><strong>Inertia Tensor (6-DOF)</strong></td><td>แปรตามเชื้อเพลิงและโหลด (คำนวณเฉพาะลำ)</td><td>แปรตามเชื้อเพลิงและโหลด (คำนวณเฉพาะลำ)</td><td>NASA TP-1538 (@ 20,500 lb): $I_{xx}=12,875$, $I_{yy}=75,674$, $I_{zz}=85,552$, $I_{xz}=1,331\ \text{kg}\cdot\text{m}^2$</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section id="sec4">
+        <h2><span class="sec-num">4</span> เฮลิคอปเตอร์และอากาศยานปีกหมุน (Helicopter / Rotary-Wing)</h2>
+
+        <h3 id="sec4-1">4.1 กลไกเชิงกลของชุดโรเตอร์และ Swashplate Assembly</h3>
+        <p>
+          <strong>Swashplate Assembly</strong> ทำหน้าที่แปลงคำสั่งควบคุมแบบอยู่กับที่จากห้องนักบินส่งถ่ายไปยังกลีบโรเตอร์ที่กำลังหมุนกว่า 400 RPM ตามมาตรฐาน FAA-H-8083-21B:
+        </p>
+        <ul>
+          <li><strong>Stationary (Lower) Swashplate:</strong> สวมรอบเสาโรเตอร์ผ่าน Uniball Sleeve ยึดไม่ให้หมุนด้วย Anti-Drive Link แต่เลื่อนขึ้น–ลงและเอียงได้ทุกทิศทางตามก้านควบคุม Collective และ Cyclic</li>
+          <li><strong>Rotating (Upper) Swashplate:</strong> วางซ้อนบนแบริ่งของจานล่างและหมุนพร้อมเสาโรเตอร์ด้วยแขนขับรูปกรรไกร (<strong>Drive Links / Scissors</strong>) พร้อมเลื่อนและเอียงตามจานล่างเป็นชิ้นเดียว</li>
+          <li><strong>Pitch Links &amp; Pitch Horns:</strong> ส่งการเคลื่อนที่ขึ้น–ลงจากจานบนไปบิดโคนกลีบโรเตอร์รอบแกน Feathering Axis ทำให้มุมพิตช์แปรผันเป็นฟังก์ชันฮาร์มอนิกตามมุมอาซิมัท $\psi$:
+            <div class="eq-box">$$\theta(\psi) = \theta_0 - \theta_{1c}\cos\psi - \theta_{1s}\sin\psi$$</div>
+          </li>
+        </ul>
+
+        <figure>
+          <svg viewBox="0 0 760 360" class="tech-svg" role="img" aria-label="Helicopter Swashplate Assembly and 3-Axis Hinges">
+  <rect x="0" y="0" width="760" height="360" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="380" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">โครงสร้างเชิงกล Swashplate Assembly และบานพับ 3 แกนบนหัวโรเตอร์</text>
+
+  <rect x="356" y="60" width="48" height="270" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+  <text x="380" y="346" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Main Rotor Mast (หมุนด้วยความเร็วรอบ Ω)</text>
+
+  <rect x="295" y="66" width="170" height="30" rx="6" fill="#334155"/>
+  <text x="380" y="85" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Rotor Hub</text>
+
+  <rect x="44" y="72" width="176" height="18" rx="4" fill="#0284c7" stroke="#0369a1" stroke-width="1.5"/>
+  <text x="132" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Main Rotor Blade</text>
+  <circle cx="282" cy="81" r="7" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="258" cy="81" r="7" fill="#f59e0b" stroke="#fff" stroke-width="1.5"/>
+  <rect x="224" y="74" width="22" height="14" rx="3" fill="#10b981" stroke="#fff" stroke-width="1.5"/>
+  <line x1="282" y1="74" x2="282" y2="48" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="282" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">Flapping Hinge</text>
+  <line x1="258" y1="88" x2="245" y2="115" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="200" y="126" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">Lead-Lag Hinge (Coriolis)</text>
+  <line x1="235" y1="74" x2="180" y2="52" stroke="#10b981" stroke-width="1.5"/>
+  <text x="135" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">Feathering Hinge (Pitch)</text>
+
+  <rect x="540" y="72" width="176" height="18" rx="4" fill="#0284c7" stroke="#0369a1" stroke-width="1.5"/>
+  <text x="628" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Main Rotor Blade</text>
+  <circle cx="478" cy="81" r="7" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="502" cy="81" r="7" fill="#f59e0b" stroke="#fff" stroke-width="1.5"/>
+  <rect x="514" y="74" width="22" height="14" rx="3" fill="#10b981" stroke="#fff" stroke-width="1.5"/>
+  <path d="M 235 88 L 235 104 L 265 104" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 525 88 L 525 104 L 495 104" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="568" y="114" font-size="10.5" font-weight="700" fill="#0f172a">Pitch Horn</text>
+
+  <line x1="265" y1="104" x2="265" y2="210" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+  <line x1="495" y1="104" x2="495" y2="188" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+  <text x="506" y="152" font-size="11" font-weight="700" fill="#0369a1">Pitch Links (หมุนตามโรเตอร์)</text>
+
+  <circle cx="380" cy="215" r="24" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+
+  <g transform="rotate(-5.5 380 215)">
+    <rect x="242" y="191" width="276" height="18" rx="5" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
+    <text x="380" y="204" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Rotating (Upper) Swashplate — หมุนด้วย Drive Scissors</text>
+    <rect x="260" y="209" width="240" height="7" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>
+    <rect x="242" y="216" width="276" height="18" rx="5" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+    <text x="380" y="229" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Stationary (Lower) Swashplate — ไม่หมุน (เลื่อนขึ้น-ลง &amp; เอียง)</text>
+  </g>
+
+  <path d="M 356 132 L 320 162 L 340 198" fill="none" stroke="#0369a1" stroke-width="3" stroke-linejoin="round"/>
+  <text x="275" y="160" text-anchor="end" font-size="10" font-weight="600" fill="#0369a1">Drive Scissors</text>
+
+  <line x1="278" y1="242" x2="278" y2="318" stroke="#ea580c" stroke-width="4"/>
+  <line x1="482" y1="224" x2="482" y2="318" stroke="#ea580c" stroke-width="4"/>
+  <rect x="195" y="302" width="145" height="28" rx="6" fill="#fff7ed" stroke="#ea580c"/>
+  <text x="267" y="320" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c2410c">Collective + Cyclic Rods</text>
+  <rect x="425" y="302" width="150" height="28" rx="6" fill="#fff7ed" stroke="#ea580c"/>
+  <text x="500" y="320" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c2410c">Anti-Drive &amp; Servo Rods</text>
+
+  <rect x="24" y="196" width="196" height="86" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="34" y="214" font-size="10.5" font-weight="700" fill="#0f172a">สมการมุมพิตช์กลีบโรเตอร์:</text>
+  <text x="34" y="232" font-size="10.5" font-family="monospace" fill="#0369a1">θ(ψ) = θ₀ - θ₁c·cosψ - θ₁s·sinψ</text>
+  <text x="34" y="250" font-size="9.5" fill="#475569">• Collective (θ₀): ยก/กดทั้งแผ่น</text>
+  <text x="34" y="265" font-size="9.5" fill="#475569">• Cyclic (θ₁c, θ₁s): เอียงแผ่นจาน</text>
+
+  <rect x="550" y="196" width="190" height="86" rx="7" fill="#fefce8" stroke="#eab308"/>
+  <text x="560" y="214" font-size="10.5" font-weight="700" fill="#854d0e">Control Phase Advance:</text>
+  <text x="560" y="232" font-size="9.8" fill="#713f12">ตั้งมุมเยื้องก้าน Pitch Link</text>
+  <text x="560" y="247" font-size="9.8" fill="#713f12">• R44 (Teetering): 90.0°</text>
+  <text x="560" y="262" font-size="9.8" fill="#713f12">• Bell 407 (Flexbeam): ~76°–80°</text>
+</svg>
+          <figcaption>
+            <strong>รูปที่ 4.1:</strong> โครงสร้างตัดขวางของ Swashplate Assembly แสดงการแยกส่วน Stationary และ Rotating Swashplate ผ่านชุดลูกปืน การส่งแรงผ่าน Pitch Links ไปยัง Pitch Horns และตำแหน่งบานพับ 3 แกน (Flapping, Lead-Lag, Feathering) บนหัวโรเตอร์
+          </figcaption>
+        </figure>
+
+        <p>
+          <strong>การทำงานร่วมกันของคันบังคับ 4 ชุด (Cross-Coupling):</strong>
+          (1) <strong>Collective (มือซ้าย)</strong> ยก/กด Swashplate เปลี่ยน $\theta_0$ ทุกกลีบเท่ากันคุมแรงยกและความสูง พร้อมเพิ่มแรงบิดที่บังคับให้เหยียบ Pedal และเติมกำลังเครื่องยนต์;
+          (2) <strong>Cyclic (มือขวา)</strong> เอียง Swashplate ปรับ $\theta_{1c}, \theta_{1s}$ เพื่อเอียง Tip-Path Plane (TPP) คุมทิศการเคลื่อนที่แนวราบ;
+          (3) <strong>Anti-Torque Pedals (เท้า)</strong> ปรับพิตช์รวมโรเตอร์หางต้านแรงบิดและคุมทิศหัว;
+          (4) <strong>Throttle / Governor</strong> รักษารอบโรเตอร์ $\Omega$ ให้อยู่ในช่วงแคบมาก (เช่น $101\%\text{--}102\%$ บน R44 หรือ $100\%$ บน Bell 407)
+        </p>
+
+        <h3 id="sec4-2">4.2 ฟิสิกส์การหมุนที่ซับซ้อน: Phase Lag 90° vs Gyroscopic Precession, Dissymmetry of Lift และบานพับ 3 แกน</h3>
+        <p>
+          คู่มือพื้นฐานมักเรียกว่า <strong>Gyroscopic Precession (~90°)</strong> ทว่าในทางอากาศพลศาสตร์โรเตอร์ (Leishman, Prouty, Padfield) กลีบที่มีบานพับไม่ใช่ไจโรสโคปแข็งเกร็งในสุญญากาศ แต่เป็น <strong>Aerodynamic Phase Lag</strong> ของการสั่นพ้องแบบมีแรงหน่วง ควบคุมโดย <strong>Lock Number ($\gamma$)</strong> และความถี่ธรรมชาติการกระพือ ($\nu_\beta$):
+        </p>
+        <div class="eq-box">
+          $$\gamma = \frac{\rho c a_0 R^4}{I_\beta}, \qquad \nu_\beta^2 = 1 + \frac{3}{2}\frac{e}{1 - e} + \frac{K_\beta}{I_\beta \Omega^2}, \qquad \Delta\psi = \arctan\!\left(\frac{\gamma / 8}{\nu_\beta^2 - 1}\right)$$
+        </div>
+        <ul>
+          <li><strong>Teetering Rotor (เช่น Robinson R44, $e = 0, K_\beta = 0$):</strong> ได้ $\nu_\beta = 1.000$ ตรงความถี่สั่นพ้อง 1/rev พอดี จึงมีมุมหน่วงเฟส <strong>$\Delta\psi = 90.0^\circ$ พอดี</strong></li>
+          <li><strong>Fully Articulated Rotor ($e = 4\%\text{--}6\%$):</strong> ได้ $\nu_\beta \approx 1.03\text{--}1.05$ มุมหน่วงเฟสลดลงเหลือราว <strong>$84^\circ\text{--}87^\circ$</strong></li>
+          <li><strong>Hingeless / Flexbeam Rotor (เช่น Bell 407, $\nu_\beta \approx 1.12$):</strong> มุมหน่วงเฟสลดลงเหลือราว <strong>$75^\circ\text{--}80^\circ$</strong> วิศวกรจึงต้องตั้งมุมเยื้องทางกล (<strong>Control Phase Advance Angle</strong>) บน Swashplate ให้ตรงกับ $\Delta\psi$ เฉพาะรุ่น</li>
+        </ul>
+        <p>
+          <strong>Dissymmetry of Lift &amp; Retreating Blade Stall:</strong> ขณะบินไปข้างหน้าด้วย Advance Ratio $\mu = \frac{V_\infty \cos\alpha_s}{\Omega R}$
+          กลีบฝั่งเดินหน้าสัมผัสความเร็ว $\Omega R + V_\infty$ ส่วนฝั่งถอยหลังสัมผัส $\Omega R - V_\infty$ และเกิด <strong>Reverse Flow Region</strong> ใกล้โคนกลีบฝั่งถอยหลัง
+          กลีบฝั่งเดินหน้าจึงกระพือขึ้นลดมุมปะทะและฝั่งถอยหลังกระพือลงเพิ่มมุมปะทะ ด้วย Phase Lag ~90° การกระพือขึ้นสูงสุดไปปรากฏด้านหน้าทำให้จานโรเตอร์เอียงเงยไปทางท้าย (<strong>Blowback / Flapback</strong>)
+          เมื่อเร่งจน $\mu \gtrsim 0.30$ ปลายกลีบฝั่งถอยหลังจะเกินมุมวิกฤตเกิด <strong>Retreating Blade Stall</strong> ก่อแรงสั่นสะเทือนรุนแรงและเป็นเพดานของ $V_{NE}$ ร่วมกับขีดจำกัดความเร็วเสียงปลายกลีบฝั่งเดินหน้า ($M_{\text{adv}} \to 0.85\text{--}0.90$)
+        </p>
+        <p>
+          <strong>หน้าที่ของบานพับ 3 แกน (หรือ Flexbeam บน Bell 407):</strong>
+          (1) <strong>Flapping Hinge</strong> ให้กลีบกระพือขึ้น–ลงชดเชย Dissymmetry of Lift ลดความเค้นดัดที่เสา;
+          (2) <strong>Lead-Lag Hinge + Damper</strong> ให้กลีบแกว่งหน้า–หลังปลดปล่อย <strong>แรงโคริโอลิส (Coriolis Force)</strong> เมื่อกลีบกระพือเปลี่ยนระยะ CG จากแกนหมุน (หากแดมเปอร์เสื่อมบนพื้นจะเกิด <strong>Ground Resonance</strong>);
+          (3) <strong>Feathering Hinge</strong> ให้กลีบหมุนรอบแกนยาวรับคำสั่งปรับมุมพิตช์
+        </p>
+
+        <h3 id="sec4-3">4.3 ปรากฏการณ์เฉพาะตัวที่ต้องจำลองใน Sim: Translating Tendency, IGE/OGE, ETL, VRS และ Autorotation</h3>
+        <ul>
+          <li><strong>Translating Tendency:</strong> ในเฮลิคอปเตอร์มาตรฐานสหรัฐฯ (โรเตอร์หลักหมุนทวนเข็มนาฬิกามองจากด้านบน เช่น R44, Bell 407) แรงขับโรเตอร์หางที่ผลักหางไปทางขวาเพื่อต้านแรงบิดจะผลักลำตัวทั้งลำไถลไปทางขวาขณะ Hover แก้ด้วยการเอียงเสาโรเตอร์หรือ Rigging Cyclic ซ้าย ทำให้สกีซ้ายห้อยต่ำกว่าสกีขวาเล็กน้อย</li>
+          <li><strong>Ground Effect (IGE vs OGE):</strong> ในระยะความสูง $z/D \le 1.0$ พื้นดินกีดขวาง Downwash ลดความเร็วลมเหนี่ยวนำ จำลองด้วย <strong>สมการ Cheeseman &amp; Bennett (1955)</strong> (ต้อง Clamp $z/R \ge 0.5$ เพื่อเลี่ยง Singularity ที่ $z = R/4$):
+            <div class="eq-box">$$\frac{T_{IGE}}{T_{OGE}}\bigg|_{P=\text{const}} = \left[1 - \frac{(R/4z)^2}{1 + (\mu/\lambda_i)^2}\right]^{-1}, \qquad \frac{P_{IGE}}{P_{OGE}}\bigg|_{T=\text{const}} = 1 - \left(\frac{R}{4z}\right)^2 \quad (\text{Hover})$$</div>
+            ที่ $z/D = 0.25$ ประหยัดกำลังลงถึง $25.0\%$ และลดเหลือ $1.6\%$ ที่ $z/D = 1.0$
+          </li>
+          <li><strong>Transverse Flow Effect (12–15 kt) &amp; Effective Translational Lift (ETL, 16–24 kt):</strong> ช่วง 12–15 kt ครึ่งหน้าจานรับลมบริสุทธิ์ส่วนครึ่งหลังรับลมที่ถูกกดลงแล้ว เกิดแรงยกไม่เท่ากันหน้า–หลัง ด้วย Phase Lag ~90° จานโรเตอร์จึงเอียงขวาพร้อมแรงสั่นสะเทือน ต่อมาที่ 16–24 kt จานโรเตอร์วิ่งพ้นวงวนเก่าเข้าสู่ <strong>ETL</strong> ความเร็วลมเหนี่ยวนำลดฮวบ แรงยกพุ่งขึ้นพร้อมอาการ Blowback</li>
+          <li><strong>Vortex Ring State (VRS / Settling-with-Power):</strong> เกิดเมื่อใช้กำลัง $\ge 20\%$, ร่วงลง $\ge 300\ \text{fpm}$ (แกนรุนแรง $-0.5 v_h$ ถึง $-1.5 v_h$ เมื่อ $v_h = \sqrt{T/(2\rho A)}$) และความเร็วต่ำกว่า ETL เนื่องจากทฤษฎีโมเมนตัมล่มสลายในช่วง $-2 < V_c/v_h < 0$ ใน Sim ต้องใช้ <strong>พหุนาม Leishman</strong> ($\kappa \approx 1.15\text{--}1.17, k_1=-1.125, k_2=-1.372, k_3=-1.718, k_4=-0.655$):
+            <div class="eq-box">$$\frac{v_i}{v_h} = \kappa + k_1\left(\frac{V_c}{v_h}\right) + k_2\left(\frac{V_c}{v_h}\right)^2 + k_3\left(\frac{V_c}{v_h}\right)^3 + k_4\left(\frac{V_c}{v_h}\right)^4$$</div>
+            การแก้ไขคือลด Collective ดัน Cyclic ไปข้างหน้า หรือใช้ <strong>Vuichard Recovery</strong> (ดัน Cyclic ขวาตามทิศแรงขับโรเตอร์หาง + เพิ่มกำลัง + เหยียบ Pedal ซ้าย เพื่อไถลออกข้างวงวน)
+          </li>
+          <li><strong>Autorotation:</strong> เมื่อเครื่องยนต์ดับ <strong>Freewheeling Unit (Sprag Clutch)</strong> ปลดเครื่องยนต์ออกอัตโนมัติ นักบินกด Collective ลงสุดให้ลมพุ่งขึ้นจากด้านล่าง (Windmill Brake State, $V_c/v_h < -2$) แบ่งหน้าตัดกลีบเป็น 3 ย่าน: <strong>Stall Region</strong> ($0\text{--}25\%$ รัศมี), <strong>Driving / Autorotative Region</strong> ($25\text{--}70\%$ รัศมี เวกเตอร์แรงเอียงไปข้างหน้าปั่นโรเตอร์ให้หมุนต่อได้เอง) และ <strong>Driven Region</strong> ($70\text{--}100\%$) ก่อนทำ Flare และดึง Collective แปลงพลังงานจลน์ $\frac{1}{2}I_{\text{rotor}}\Omega^2$ ชะลอแตะพื้น</li>
+        </ul>
+
+        <figure>
+          <svg viewBox="0 0 760 440" class="tech-svg" role="img" aria-label="Ground Effect and Helicopter Phase Lag">
+  <rect x="0" y="0" width="760" height="440" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="380.0" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">การประหยัดกำลังใน Ground Effect (Cheeseman-Bennett: P_IGE / P_OGE)</text>
+  <rect x="68" y="36" width="49.0" height="162" fill="#fee2e2"/>
+  <text x="92.5" y="111" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c" transform="rotate(-90 92.5 111)">Clamp z/R ≥ 0.5</text>
+  <line x1="117.0" y1="36" x2="117.0" y2="198" stroke="#e2e8f0" stroke-width="1"/><text x="117.0" y="214" text-anchor="middle" font-size="10.5" fill="#475569">0.25</text><line x1="239.6" y1="36" x2="239.6" y2="198" stroke="#e2e8f0" stroke-width="1"/><text x="239.6" y="214" text-anchor="middle" font-size="10.5" fill="#475569">0.50</text><line x1="362.2" y1="36" x2="362.2" y2="198" stroke="#e2e8f0" stroke-width="1"/><text x="362.2" y="214" text-anchor="middle" font-size="10.5" fill="#475569">0.75</text><line x1="484.8" y1="36" x2="484.8" y2="198" stroke="#e2e8f0" stroke-width="1"/><text x="484.8" y="214" text-anchor="middle" font-size="10.5" fill="#475569">1.00</text><line x1="607.4" y1="36" x2="607.4" y2="198" stroke="#e2e8f0" stroke-width="1"/><text x="607.4" y="214" text-anchor="middle" font-size="10.5" fill="#475569">1.25</text><line x1="730.0" y1="36" x2="730.0" y2="198" stroke="#e2e8f0" stroke-width="1"/><text x="730.0" y="214" text-anchor="middle" font-size="10.5" fill="#475569">1.50</text><line x1="68" y1="198.0" x2="730" y2="198.0" stroke="#e2e8f0" stroke-width="1"/><text x="60" y="202.0" text-anchor="end" font-size="10.5" fill="#475569">50%</text><line x1="68" y1="168.5" x2="730" y2="168.5" stroke="#e2e8f0" stroke-width="1"/><text x="60" y="172.5" text-anchor="end" font-size="10.5" fill="#475569">60%</text><line x1="68" y1="139.1" x2="730" y2="139.1" stroke="#e2e8f0" stroke-width="1"/><text x="60" y="143.1" text-anchor="end" font-size="10.5" fill="#475569">70%</text><line x1="68" y1="124.4" x2="730" y2="124.4" stroke="#e2e8f0" stroke-width="1"/><text x="60" y="128.4" text-anchor="end" font-size="10.5" fill="#475569">75%</text><line x1="68" y1="109.6" x2="730" y2="109.6" stroke="#e2e8f0" stroke-width="1"/><text x="60" y="113.6" text-anchor="end" font-size="10.5" fill="#475569">80%</text><line x1="68" y1="80.2" x2="730" y2="80.2" stroke="#e2e8f0" stroke-width="1"/><text x="60" y="84.2" text-anchor="end" font-size="10.5" fill="#475569">90%</text><line x1="68" y1="50.7" x2="730" y2="50.7" stroke="#94a3b8" stroke-width="1"/><text x="60" y="54.7" text-anchor="end" font-size="10.5" fill="#475569">100%</text>
+  <path d="M 117.0,124.4 L 121.6,119.2 L 126.1,114.6 L 130.7,110.4 L 135.2,106.6 L 139.7,103.2 L 144.3,100.0 L 148.8,97.2 L 153.4,94.5 L 157.9,92.1 L 162.4,89.9 L 167.0,87.9 L 171.5,86.0 L 176.1,84.3 L 180.6,82.7 L 185.1,81.2 L 189.7,79.8 L 194.2,78.5 L 198.8,77.2 L 203.3,76.1 L 207.8,75.0 L 212.4,74.0 L 216.9,73.1 L 221.5,72.2 L 226.0,71.4 L 230.5,70.6 L 235.1,69.8 L 239.6,69.1 L 244.2,68.5 L 248.7,67.8 L 253.3,67.2 L 257.8,66.7 L 262.3,66.1 L 266.9,65.6 L 271.4,65.2 L 276.0,64.7 L 280.5,64.3 L 285.0,63.8 L 289.6,63.4 L 294.1,63.1 L 298.7,62.7 L 303.2,62.3 L 307.7,62.0 L 312.3,61.7 L 316.8,61.4 L 321.4,61.1 L 325.9,60.8 L 330.4,60.5 L 335.0,60.3 L 339.5,60.0 L 344.1,59.8 L 348.6,59.6 L 353.1,59.3 L 357.7,59.1 L 362.2,58.9 L 366.8,58.7 L 371.3,58.5 L 375.8,58.3 L 380.4,58.2 L 384.9,58.0 L 389.5,57.8 L 394.0,57.7 L 398.5,57.5 L 403.1,57.4 L 407.6,57.2 L 412.2,57.1 L 416.7,56.9 L 421.2,56.8 L 425.8,56.7 L 430.3,56.6 L 434.9,56.4 L 439.4,56.3 L 444.0,56.2 L 448.5,56.1 L 453.0,56.0 L 457.6,55.9 L 462.1,55.8 L 466.7,55.7 L 471.2,55.6 L 475.7,55.5 L 480.3,55.4 L 484.8,55.3 L 489.4,55.2 L 493.9,55.2 L 498.4,55.1 L 503.0,55.0 L 507.5,54.9 L 512.1,54.9 L 516.6,54.8 L 521.1,54.7 L 525.7,54.6 L 530.2,54.6 L 534.8,54.5 L 539.3,54.5 L 543.8,54.4 L 548.4,54.3 L 552.9,54.3 L 557.5,54.2 L 562.0,54.2 L 566.5,54.1 L 571.1,54.1 L 575.6,54.0 L 580.2,54.0 L 584.7,53.9 L 589.2,53.9 L 593.8,53.8 L 598.3,53.8 L 602.9,53.7 L 607.4,53.7 L 611.9,53.6 L 616.5,53.6 L 621.0,53.5 L 625.6,53.5 L 630.1,53.5 L 634.7,53.4 L 639.2,53.4 L 643.7,53.4 L 648.3,53.3 L 652.8,53.3 L 657.4,53.2 L 661.9,53.2 L 666.4,53.2 L 671.0,53.1 L 675.5,53.1 L 680.1,53.1 L 684.6,53.1 L 689.1,53.0 L 693.7,53.0 L 698.2,53.0 L 702.8,52.9 L 707.3,52.9 L 711.8,52.9 L 716.4,52.9 L 720.9,52.8 L 725.5,52.8 L 730.0,52.8" fill="none" stroke="#0284c7" stroke-width="3"/>
+  <circle cx="117.0" cy="124.4" r="4.5" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
+  <text x="125.0" y="138.4" font-size="10.5" font-weight="700" fill="#0369a1">z/D = 0.25 → ประหยัดกำลัง 25.0%</text>
+  <circle cx="239.6" cy="69.1" r="4" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
+  <text x="247.6" y="83.1" font-size="10" fill="#0369a1">z/D = 0.50 → -6.2%</text>
+  <circle cx="484.8" cy="55.3" r="4" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
+  <text x="490.8" y="71.3" font-size="10" fill="#475569">z/D = 1.0 → -1.6% (OGE)</text>
+  <text x="399.0" y="232" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">ความสูงเหนือพื้นเทียบเส้นผ่านศูนย์กลางโรเตอร์ (z / D)</text>
+  <text x="18" y="117.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b" transform="rotate(-90 18 117.0)">P_IGE / P_OGE</text>
+
+  <line x1="24" y1="246" x2="736" y2="246" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+  <text x="275" y="270" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">มุมหน่วงเฟส (Aerodynamic Phase Lag, γ = 8.0)</text>
+  <text x="230" y="301" text-anchor="end" font-size="11" font-weight="600" fill="#1e293b">Teetering (R44, νβ = 1.00)</text><rect x="240" y="285" width="234.0" height="24" rx="4" fill="#0284c7"/><text x="482.0" y="301" font-size="11.5" font-weight="700" fill="#0284c7">90.0°</text><text x="230" y="339" text-anchor="end" font-size="11" font-weight="600" fill="#1e293b">Fully Articulated (e = 5%, νβ ≈ 1.04)</text><rect x="240" y="323" width="222.3" height="24" rx="4" fill="#0d9488"/><text x="470.3" y="339" font-size="11.5" font-weight="700" fill="#0d9488">85.5°</text><text x="230" y="377" text-anchor="end" font-size="11" font-weight="600" fill="#1e293b">Hingeless / Flexbeam (Bell 407, νβ = 1.12)</text><rect x="240" y="361" width="196.9" height="24" rx="4" fill="#7c3aed"/><text x="444.9" y="377" font-size="11.5" font-weight="700" fill="#7c3aed">75.7°</text>
+
+  <rect x="556" y="266" width="184" height="136" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="648" y="286" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">ย่านวิกฤต VRS (-0.5 ถึง -1.5 vh)</text>
+  <text x="568" y="308" font-size="10.5" font-weight="700" fill="#0f172a">Robinson R44:</text>
+  <text x="568" y="324" font-size="10" fill="#7f1d1d">• vh = 7.56 m/s (1,488 fpm)</text>
+  <text x="568" y="339" font-size="10" font-weight="600" fill="#b91c1c">• แกน VRS: 744 – 2,232 fpm</text>
+  <text x="568" y="362" font-size="10.5" font-weight="700" fill="#0f172a">Bell 407:</text>
+  <text x="568" y="378" font-size="10" fill="#7f1d1d">• vh = 10.08 m/s (1,984 fpm)</text>
+  <text x="568" y="393" font-size="10" font-weight="600" fill="#b91c1c">• แกน VRS: 992 – 2,976 fpm</text>
+</svg>
+          <figcaption>
+            <strong>รูปที่ 4.2:</strong> (บน) อัตราส่วนกำลังในเขต Ground Effect ตามสมการ Cheeseman-Bennett พร้อมพื้นที่เตือน Clamp $z/R \ge 0.5$ สำหรับซิมูเลเตอร์
+            (ล่าง) การลดลงของมุม Phase Lag ตามความแข็งหัวโรเตอร์ และย่านอัตราร่วงเข้าสู่ VRS ของ Robinson R44 เทียบกับ Bell 407
+          </figcaption>
+        </figure>
+
+        <h3 id="sec4-4">4.4 ชุดพารามิเตอร์อ้างอิงจริงสำหรับจำลอง 6-DOF (เฮลิคอปเตอร์)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>พารามิเตอร์ (Parameter)</th>
+                <th>Robinson R44 Raven II (Piston / Teetering)</th>
+                <th>Bell 407 / 407GXi (Turboshaft / Flexbeam)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>MTOW</strong></td><td>1,134 kg (2,500 lb; Min GW 726 kg / 1,600 lb)</td><td>2,268 kg (5,000 lb std; opt. 2,381 kg; Ext. 2,722 kg)</td></tr>
+              <tr><td><strong>Empty Weight</strong></td><td>678–683 kg (~1,495 lb)</td><td>1,224 kg (2,700 lb Base 407GXi; 1,214 kg รุ่นเดิม)</td></tr>
+              <tr><td><strong>Main Rotor Diameter ($D$) / Area ($A$)</strong></td><td>10.06 m (33.0 ft) / 79.46 m² (855.3 ft²)</td><td>10.67 m (35.0 ft) / 89.38 m² (962.1 ft²)</td></tr>
+              <tr><td><strong>Blades &amp; Hub Type</strong></td><td>2 กลีบ (Free to Teeter &amp; Cone, Rigid In-plane)</td><td>4 กลีบ (Soft-in-Plane Composite Flexbeam Yoke)</td></tr>
+              <tr><td><strong>Blade Chord ($c$) / Twist</strong></td><td>0.254 m in / 0.269 m out (10.0 / 10.6 in) / Twist $-6^\circ$</td><td>0.273 m (10.75 in) / Twist $-13^\circ$</td></tr>
+              <tr><td><strong>Airfoil / Solidity ($\sigma$)</strong></td><td>ไม่ระบุรหัสใน POH / $\sigma = 0.0331$</td><td>Boeing VR-7 (root) – Narramore 8% (tip) / $\sigma = 0.0652$</td></tr>
+              <tr><td><strong>Main Rotor RPM ($\Omega$) &amp; Hover $V_{\text{tip}}$</strong></td><td>408 RPM (102% norm) / 214.9 m/s ($M_{\text{tip}} = 0.631$)</td><td>413 RPM (100% $N_R$, เกียร์ 15.29:1) / 230.7 m/s ($M_{\text{tip}} = 0.678$)</td></tr>
+              <tr><td><strong>Tail Rotor</strong></td><td>2 กลีบ Teetering, $D=1.473$ m (58 in), ~2,426 RPM</td><td>2 กลีบ Teetering Delta-Hinged, $D=1.65$ m, 2,500 RPM</td></tr>
+              <tr><td><strong>Engine &amp; Rating</strong></td><td>Lycoming IO-540-AE1A5: 245 BHP (182.7 kW) TO / 205 BHP MCP</td><td>Rolls-Royce 250-C47B/E (813 SHP thermo): จำกัดเกียร์ 674 SHP TO / 630 SHP MCP</td></tr>
+              <tr><td><strong>Disc Loading ($W/A$ @ MTOW)</strong></td><td>14.3 kg/m² (2.92 lb/ft² = 140.0 N/m²)</td><td>25.4 kg/m² (5.20 lb/ft² = 248.8 N/m²)</td></tr>
+              <tr><td><strong>Hover Induced Velocity ($v_h$) &amp; VRS</strong></td><td>7.56 m/s (1,488 fpm) $\to$ แกน VRS: 744–2,232 fpm</td><td>10.08 m/s (1,984 fpm) $\to$ แกน VRS: 992–2,976 fpm</td></tr>
+              <tr><td><strong>Ideal Hover Power ($P_{\text{ideal}} = W v_h$)</strong></td><td>84.0 kW (112.7 hp) vs 245 BHP TO</td><td>224.1 kW (300.6 hp) vs 674 SHP TO</td></tr>
+              <tr><td><strong>Cruise / $V_{NE}$ / Advance $\mu$</strong></td><td>Cruise 109–110 kt ($\mu=0.263$) / $V_{NE}=130$ kt ($\mu=0.311$)</td><td>Max Cruise 133 kt ($\mu=0.297$) / $V_{NE}=140$ KIAS ($\mu=0.312, M_{\text{adv}}=0.890$)</td></tr>
+              <tr><td><strong>Hover Ceiling (IGE / OGE) / Max Alt</strong></td><td>IGE 8,950 ft / OGE 7,500 ft (@ 2,300 lb) / Max 14,000 ft</td><td>IGE 13,550 ft / OGE 11,940 ft (407GXi) / Max 20,000 ft $H_p$</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 5 -->
+      <section id="sec5">
+        <h2><span class="sec-num">5</span> แนวทางแปลงเป็นสื่อการเรียนรู้และพิมพ์เขียวระบบจำลองการบิน (Educational Media &amp; 6-DOF Simulation Blueprint)</h2>
+
+        <h3 id="sec5-1">5.1 ตารางเปรียบเทียบสมการหลัก สัญญาณควบคุม ตัวแปรสถานะ และ Edge Cases</h3>
+        <figure>
+          <svg viewBox="0 0 760 460" class="tech-svg" role="img" aria-label="8 Aircraft Wing Loading and Ceiling Comparison">
+  <rect x="0" y="0" width="760" height="460" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="380.0" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">เปรียบเทียบกรอบสมรรถนะเชิงฟิสิกส์ของอากาศยานอ้างอิงทั้ง 8 รุ่น</text>
+  <text x="255" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Wing / Disc Loading (kg/m²)</text>
+  <text x="580" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">เพดานบินใช้งาน (Service Ceiling, ft)</text>
+  <line x1="135" y1="58" x2="135" y2="404" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="460" y1="58" x2="460" y2="404" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="125" y="84" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">Robinson R44</text><rect x="135" y="69" width="4.8" height="22" rx="4" fill="#7c3aed"/><text x="145.8" y="84" font-size="10.5" font-weight="700" fill="#7c3aed">14.3</text><rect x="460" y="69" width="59.8" height="22" rx="4" fill="#7c3aed" opacity="0.85"/><text x="525.8" y="84" font-size="10.5" font-weight="700" fill="#7c3aed">14,000 ft</text><text x="125" y="126" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">Bell 407</text><rect x="135" y="111" width="8.5" height="22" rx="4" fill="#8b5cf6"/><text x="149.5" y="126" font-size="10.5" font-weight="700" fill="#8b5cf6">25.4</text><rect x="460" y="111" width="85.5" height="22" rx="4" fill="#8b5cf6" opacity="0.85"/><text x="551.5" y="126" font-size="10.5" font-weight="700" fill="#8b5cf6">20,000 ft</text><text x="125" y="168" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">Cessna 172S</text><rect x="135" y="153" width="23.9" height="22" rx="4" fill="#059669"/><text x="164.9" y="168" font-size="10.5" font-weight="700" fill="#059669">71.6</text><rect x="460" y="153" width="59.8" height="22" rx="4" fill="#059669" opacity="0.85"/><text x="525.8" y="168" font-size="10.5" font-weight="700" fill="#059669">14,000 ft</text><text x="125" y="210" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">King Air 350i</text><rect x="135" y="195" width="78.7" height="22" rx="4" fill="#10b981"/><text x="219.7" y="210" font-size="10.5" font-weight="700" fill="#10b981">236.2</text><rect x="460" y="195" width="149.5" height="22" rx="4" fill="#10b981" opacity="0.85"/><text x="615.5" y="210" font-size="10.5" font-weight="700" fill="#10b981">35,000 ft</text><text x="125" y="252" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">ATR 72-600</text><rect x="135" y="237" width="125.7" height="22" rx="4" fill="#14b8a6"/><text x="266.7" y="252" font-size="10.5" font-weight="700" fill="#14b8a6">377.0</text><rect x="460" y="237" width="106.8" height="22" rx="4" fill="#14b8a6" opacity="0.85"/><text x="572.8" y="252" font-size="10.5" font-weight="700" fill="#14b8a6">25,000 ft</text><text x="125" y="294" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">F-16C (Sim Ref)</text><rect x="135" y="279" width="111.2" height="22" rx="4" fill="#ea580c"/><text x="252.2" y="294" font-size="10.5" font-weight="700" fill="#ea580c">333.6</text><rect x="460" y="279" width="213.6" height="22" rx="4" fill="#ea580c" opacity="0.85"/><text x="679.6" y="294" font-size="10.5" font-weight="700" fill="#ea580c">50,000 ft</text><text x="125" y="336" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">Boeing 737-800</text><rect x="135" y="321" width="211.4" height="22" rx="4" fill="#0284c7"/><text x="352.4" y="336" font-size="10.5" font-weight="700" fill="#0284c7">634.1</text><rect x="460" y="321" width="175.2" height="22" rx="4" fill="#0284c7" opacity="0.85"/><text x="641.2" y="336" font-size="10.5" font-weight="700" fill="#0284c7">41,000 ft</text><text x="125" y="378" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">Airbus A320neo</text><rect x="135" y="363" width="215.1" height="22" rx="4" fill="#0369a1"/><text x="356.1" y="378" font-size="10.5" font-weight="700" fill="#0369a1">645.4</text><rect x="460" y="363" width="170.1" height="22" rx="4" fill="#0369a1" opacity="0.85"/><text x="636.1" y="378" font-size="10.5" font-weight="700" fill="#0369a1">39,800 ft</text>
+  <g transform="translate(135, 422)">
+    <rect x="0" y="0" width="12" height="12" rx="2" fill="#7c3aed"/><text x="18" y="10" font-size="10.5" fill="#334155">Helicopter</text>
+    <rect x="100" y="0" width="12" height="12" rx="2" fill="#059669"/><text x="118" y="10" font-size="10.5" fill="#334155">Propeller / Turboprop</text>
+    <rect x="260" y="0" width="12" height="12" rx="2" fill="#0284c7"/><text x="278" y="10" font-size="10.5" fill="#334155">Commercial Jet</text>
+    <rect x="390" y="0" width="12" height="12" rx="2" fill="#ea580c"/><text x="408" y="10" font-size="10.5" fill="#334155">Fighter Jet (Mach 2.05)</text>
+  </g>
+</svg>
+          <figcaption>
+            <strong>รูปที่ 5.1:</strong> เปรียบเทียบภาระพื้นที่รับแรงยก (Wing/Disc Loading ที่แผ่กว้างกว่า 45 เท่าจาก R44 สู่ A320neo) และเพดานบินใช้งานสูงสุดของอากาศยานอ้างอิงทั้ง 8 รุ่น
+          </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>มิติเปรียบเทียบ</th>
+                <th>เครื่องบินใบพัด (Propeller)</th>
+                <th>เครื่องบินเจ็ท (Jet)</th>
+                <th>เฮลิคอปเตอร์ (Helicopter)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>สมการขับเคลื่อนหลัก</strong></td>
+                <td>$T = \rho n^2 D^4 C_T(J,\beta)$, $P = \rho n^3 D^5 C_P$; Piston: Gagg-Farrar; Turboprop: Flat-rated $\to \sigma^{0.75}$</td>
+                <td>$F = \dot{m}_e V_e - \dot{m}_0 V_0 + (p_e-p_0)A_e$; Mattingly Lapse $[0.568 + 0.25(1.2-M)^3]\sigma^{0.6}$</td>
+                <td>BET + Pitt-Peters 3-State Dynamic Inflow $[M]\boldsymbol{\lambda}^* + [V][L]^{-1}\boldsymbol{\lambda} = \mathbf{F}$; Hover $v_h = \sqrt{T/(2\rho A)}$</td>
+              </tr>
+              <tr>
+                <td><strong>อากาศพลศาสตร์เฉพาะ</strong></td>
+                <td>Finite Wing + Viterna Post-Stall + P-Factor / Spiraling Slipstream / Prop Gyro Torque</td>
+                <td>Prandtl-Glauert + Extended Korn $M_{dd}$ + Lock Wave Drag $20(M-M_{crit})^4$ + AC Aft Shift (Mach Tuck)</td>
+                <td>Flapping ODE ($\ddot{\beta}+\nu_\beta^2\Omega^2\beta = M_{\text{aero}}/I_\beta$), Cheeseman-Bennett IGE, Leishman VRS Polynomial</td>
+              </tr>
+              <tr>
+                <td><strong>Pilot Inputs</strong></td>
+                <td>Pitch ($\delta_e$), Roll ($\delta_a$), Yaw ($\delta_r$), Flaps, Throttle, Prop Lever (RPM), Mixture/Condition</td>
+                <td>Pitch ($\delta_e$ / Stabilator / FBW g-cmd), Roll ($\delta_a$), Yaw ($\delta_r$), Thrust Lever (+ AB), Flaps/Slats, Speedbrake</td>
+                <td>Collective ($\theta_0$), Long./Lat. Cyclic ($\theta_{1s}, \theta_{1c}$), Anti-Torque Pedals ($\theta_{tr}$), Throttle / Governor</td>
+              </tr>
+              <tr>
+                <td><strong>State Variables</strong></td>
+                <td>6-DOF (13 states: $\mathbf{p}, \mathbf{v}_b, \mathbf{q}, \boldsymbol{\omega}_b$) + Prop RPM $\Omega_p$, Blade Pitch $\beta_{0.75}$, ($N_1$ Turboprop)</td>
+                <td>6-DOF (13 states) + Engine Spool $N_1, N_2$ (หรือ $P_a$), Afterburner Stage, Mach Trim / FBW Integrators</td>
+                <td>6-DOF (13 states) + Rotor RPM $\Omega_R$, Flapping ($\beta_0, \beta_{1c}, \beta_{1s}$), Pitt-Peters ($\lambda_0, \lambda_{1s}, \lambda_{1c}$), Engine Torque</td>
+              </tr>
+              <tr>
+                <td><strong>Edge Cases สำคัญใน Sim</strong></td>
+                <td>Low-speed $\alpha,\beta$ Singularity; Stall/Spin asymmetry; Prop Tip $M > 0.85$ drag jump; Beta/Reverse braking; OEI $V_{MC}$</td>
+                <td>Runway low-speed handling; Idle-to-95% $\le 5\ \text{s}$ spool lag during Go-Around; Mach Tuck &amp; Buffet; Relaxed Stability without FBW</td>
+                <td>Zero-airspeed Hover (ห้ามหาร $V_T$); Cheeseman-Bennett $z \le R/4$ Singularity; VRS Breakdown; Dynamic Rollover; Freewheeling Clutch</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="sec5-2">5.2 รายการความเข้าใจผิดที่พบบ่อย (Common Misconceptions) และแนวทางทำแอนิเมชัน</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>หัวข้อ</th>
+                <th>ความเข้าใจผิดที่พบบ่อย (Misconception)</th>
+                <th>ข้อเท็จจริงทางวิศวกรรมที่ถูกต้อง</th>
+                <th>แนวทางออกแบบภาพ / แอนิเมชัน</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. การเกิดแรงยก (Lift)</strong></td>
+                <td>"โมเลกุลอากาศด้านบนต้องวิ่งเร็วขึ้นเพื่อให้ไปพบด้านล่างที่ขอบท้ายพร้อมกัน (Equal Transit Time)"</td>
+                <td>โมเลกุลด้านบนวิ่ง <strong>เร็วกว่ามาก</strong> และถึงขอบท้ายก่อนเสมอ ทั้งผิวบนและล่างร่วมกันเบี่ยงอากาศลง (Downwash) ตามสมการ Euler/Navier-Stokes</td>
+                <td>ใช้ <strong>Pulsed Smoke Ribbons</strong> ตัดช่วงสีสลับกัน แสดงกลุ่มควันด้านบนแซงด้านล่างไปไกล พร้อมเส้นกระแสหลังปีกที่กดเอียงลง</td>
+              </tr>
+              <tr>
+                <td><strong>2. การร่วงหล่น (Stall)</strong></td>
+                <td>"เครื่องบิน Stall เพราะบินช้าเกินไป และเมื่อ Stall แรงยกจะเหลือศูนย์ทันที"</td>
+                <td>Stall ขึ้นกับ <strong>มุมปะทะวิกฤต ($\alpha_{\text{stall}}$)</strong> เพียงอย่างเดียว เกิดได้ทุกความเร็ว (Accelerated Stall) และหลัง Stall $C_L$ ไม่เป็นศูนย์ทันทีแต่ $C_D$ พุ่งมหาศาล</td>
+                <td>แสดง <strong>Tuft Flow Visualization</strong> แยกตัวจากขอบท้ายไล่มาขอบหน้าเมื่อเกจ $\alpha$ แตะ $16^\circ$ เทียบ 2 จอ: บินช้า $1\ g$ vs เลี้ยว $60^\circ$ ($2\ g$)</td>
+              </tr>
+              <tr>
+                <td><strong>3. แรงขับเจ็ท (Jet Thrust)</strong></td>
+                <td>"เครื่องยนต์เจ็ท/จรวดเคลื่อนที่ได้เพราะไอเสียพ่นไปดันอากาศด้านหลัง"</td>
+                <td>ขับเคลื่อนด้วย <strong>กฎข้อ 3 นิวตันและการอนุรักษ์โมเมนตัม</strong> จากการเร่งมวลอากาศ/ไอเสียภายในเครื่องพุ่งออกด้านหลัง ไม่ได้ดันอากาศภายนอก</td>
+                <td>ภาพตัดขวางห้องเผาไหม้และพัดลม แสดงสมดุลความดันผนังและ $\dot{m}V_0 \to \dot{m}V_e$ เทียบลำลมแคบเร็ว (Turbojet) กับลำลมกว้าง (High-Bypass)</td>
+              </tr>
+              <tr>
+                <td><strong>4. ใบพัดและ P-Factor</strong></td>
+                <td>"P-Factor เกิดจากแรงบิดเครื่องยนต์" หรือ "ใบพัดคือแผ่นแบนผลักลม"</td>
+                <td>Torque ทำให้ <strong>Roll ซ้าย</strong> ส่วน P-Factor ทำให้ <strong>Yaw ซ้าย</strong> เฉพาะเมื่อ $\alpha > 0$ เพราะใบขาลงด้านขวามีมุมปะทะและความเร็วสัมพัทธ์สูงกว่า</td>
+                <td>แอนิเมชันหน้าตัดใบพัด (Rotating Airfoil) เอียงลำเชิดขึ้น แสดงสามเหลี่ยมเวกเตอร์ลมสัมพัทธ์ของใบขาลง (ขวา) เทียบใบขาขึ้น (ซ้าย)</td>
+              </tr>
+              <tr>
+                <td><strong>5. Phase Lag เฮลิคอปเตอร์</strong></td>
+                <td>"การหน่วง $90^\circ$ เกิดจาก Gyroscopic Precession ล้วนๆ และเท่ากับ $90^\circ$ เสมอทุกรุ่น"</td>
+                <td>เกิดจาก <strong>Forced Harmonic Resonance (Aerodynamic Phase Lag)</strong> ค่า $90^\circ$ เกิดเฉพาะ Teetering ($e=0$) ส่วน Articulated/Flexbeam เหลือ <strong>$75^\circ\text{--}87^\circ$</strong></td>
+                <td>แอนิเมชัน 2 เฟรมคู่กัน: (ซ้าย) Teetering Pitch สูงสุดที่ 9 นาฬิกา $\to$ กระดกสูงสุดที่ 12 นาฬิกา ($90^\circ$); (ขวา) Flexbeam สปริงแข็งกว่า $\to$ กระดกถึงยอดเร็วขึ้นที่ $\sim 76^\circ$</td>
+              </tr>
+              <tr>
+                <td><strong>6. VRS &amp; Autorotation</strong></td>
+                <td>"เข้า VRS ให้ดึง Collective สุดเพื่อฉุดขึ้น" หรือ "เครื่องยนต์ดับ เฮลิคอปเตอร์จะร่วงเหมือนก้อนหิน"</td>
+                <td>ดึง Collective ใน VRS ยิ่งปั่นวงวนให้ร่วงหนักขึ้น ต้องหนีออกนอกวงวน ส่วนเครื่องดับ Sprag Clutch ปล่อยโรเตอร์รับลมพุ่งขึ้นใน Driving Region ร่อนลงได้</td>
+                <td>แสดง <strong>Smoke Streamlines</strong> วงโดนัทใน VRS ที่ใหญ่ขึ้นเมื่อดึง Collective เทียบกับแอนิเมชันระบายสี 3 ย่านบนกลีบ (แดง Stall 25%, เขียว Driving 45%, ส้ม Driven 30%)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="sec5-3">5.3 พิมพ์เขียวโครงสร้างลูปคำนวณฟิสิกส์ 6-DOF Rigid Body</h3>
+        <p>
+          แนะนำสถาปัตยกรรม <strong>Unified 6-DOF Rigid Body Core</strong> บนพิกัดตัวลำ (Body Frame: $X$-หน้า, $Y$-ขวา, $Z$-ลง) ร่วมกับ <strong>Unit Quaternion $\mathbf{q} = [q_0, q_1, q_2, q_3]^T$</strong> แทนมุมออยเลอร์เพื่อหลีกเลี่ยง <strong>Gimbal Lock</strong> ที่มุมเงย $\pm 90^\circ$:
+        </p>
+        <div class="eq-box">
+          $$\dot{\mathbf{v}}_b = \frac{1}{m}\left(\mathbf{F}_{\text{aero}} + \mathbf{F}_{\text{prop}} + \mathbf{F}_{\text{gear}}\right) + \mathbf{R}_{e \to b}(\mathbf{q})\mathbf{g}_e - \boldsymbol{\omega}_b \times \mathbf{v}_b$$
+          $$\dot{\boldsymbol{\omega}}_b = \mathbf{I}^{-1}\left[\left(\mathbf{M}_{\text{aero}} + \mathbf{M}_{\text{prop}} + \mathbf{M}_{\text{gear}}\right) - \boldsymbol{\omega}_b \times \left(\mathbf{I}\boldsymbol{\omega}_b\right) - \boldsymbol{\omega}_b \times \mathbf{H}_{\text{rot}}\right]$$
+          $$\dot{\mathbf{q}} = \frac{1}{2}\mathbf{\Omega}(\boldsymbol{\omega}_b)\mathbf{q}, \qquad \mathbf{q} \leftarrow \frac{\mathbf{q}}{\|\mathbf{q}\|}, \qquad \dot{\mathbf{p}}_e = \mathbf{R}_{b \to e}(\mathbf{q})\mathbf{v}_b$$
+        </div>
+        <p>
+          พจน์ $-\boldsymbol{\omega}_b \times \mathbf{H}_{\text{rot}}$ ในสมการโมเมนต์ช่วยให้ผลของ <strong>Gyroscopic Precession</strong> จากใบพัดและแกนเทอร์ไบน์เกิดขึ้นโดยอัตโนมัติในระดับสมการออยเลอร์
+        </p>
+
+        <div class="blueprint-card">
+          <h4>A. ลูปสำหรับเครื่องบินใบพัด (Hybrid Strip Theory + BET Propeller | 100–200 Hz | RK4)</h4>
+          <ol>
+            <li><strong>Atmosphere &amp; Air Data:</strong> คำนวณ $(T, P, \rho, a)$ จาก ISA รวมเวกเตอร์ลม $\mathbf{v}_{\text{air}} = \mathbf{v}_b - \mathbf{R}_{e\to b}\mathbf{v}_{\text{wind}}$ พร้อม Low-Airspeed Guard สำหรับ $\alpha, \beta$ เมื่อ $V_T < 1.0\ \text{m/s}$</li>
+            <li><strong>Engine &amp; Propeller BET:</strong> คำนวณกำลังเพลา (Gagg-Farrar สำหรับ Piston หรือ Flat-Rated/Spool Lag สำหรับ Turboprop) อัปเดต Governor ปรับ $\beta_{0.75}$ อินทิเกรต BEMT รอบจานใบพัด 4–8 มุมอาซิมัท (เกิด <strong>P-Factor</strong> อัตโนมัติ) เพิ่มแรงต้านเมื่อ $M_{\text{tip}} > 0.85$ และส่ง $-Q_{\text{prop}}$ กับกระแสเกลียว Propwash ไปที่แพนหางดิ่ง (เกิด <strong>Spiraling Slipstream</strong>)</li>
+            <li><strong>Wing &amp; Tail Strip Aerodynamics:</strong> แบ่งปีกและหางเป็น 8–12 แถบ ใช้โพลา NACA 2412 + <strong>Viterna Post-Stall</strong> ให้เกิด Wing Drop และ Spin ตามธรรมชาติ</li>
+            <li><strong>Landing Gear &amp; RK4 Step:</strong> คำนวณแรงสปริง–แดมเปอร์ล้อโดยบังคับ $F_N \ge 0$ (กันล้อดูดติดพื้น) อินทิเกรตด้วย RK4 และ Normalize Quaternion</li>
+          </ol>
+        </div>
+
+        <div class="blueprint-card">
+          <h4>B. ลูปสำหรับเครื่องบินเจ็ท (Nonlinear Stability Derivatives + Korn/Lock Transonic + Spool Lag | 100–200 Hz | RK4)</h4>
+          <ol>
+            <li><strong>Compressible Air Data:</strong> คำนวณ Mach Number $M = V_T / a(h)$, ความดันพลวัต $\bar{q}$ และมุม $(\alpha, \beta)$</li>
+            <li><strong>Jet Propulsion &amp; Spool Lag:</strong> แปลงคันเร่งเป็น $P_c$ (แยกย่าน Dry 0–77% และ AB 77–100% สำหรับเครื่องขับไล่) อินทิเกรต $\dot{P}_a = (P_c - P_a)/\tau(P_a, P_c)$ จูนตาม FAR 33.73 ($\le 5\ \text{s}$ จาก $15\% \to 95\%$) คูณ Mattingly Thrust Lapse และตัดมวลเชื้อเพลิงตาม TSFC</li>
+            <li><strong>Transonic Aerodynamics &amp; FBW:</strong> อ่าน Lookup Table (เช่น NASA TP-1538) ใส่ตัวแก้ Prandtl-Glauert ($1/\sqrt{1-M^2}$) บวก <strong>Lock Wave Drag</strong> $20\max(0, M-M_{crit})^4$ เลื่อน $x_{ac}$ ถอยหลังเหนือ $M_{crit}$ สร้าง <strong>Mach Tuck</strong> + Buffet เหนือ $M_{dd}$ แล้วผ่านโมดูล <strong>FBW / Mach Trim</strong></li>
+            <li><strong>6-DOF RK4 Integration:</strong> อินทิเกรตสถานะพร้อมอัปเดตมวลและตำแหน่ง CG ตามเชื้อเพลิงที่เผาผลาญ</li>
+          </ol>
+        </div>
+
+        <div class="blueprint-card">
+          <h4>C. ลูปสำหรับเฮลิคอปเตอร์ (Azimuthal BET + Pitt-Peters Dynamic Inflow + Flapping | 200–400 Hz | RK4)</h4>
+          <ol>
+            <li><strong>Swashplate Kinematics &amp; Rigging:</strong> แปลง Collective ($\theta_0$) และ Cyclic ($\theta_{1c}, \theta_{1s}$) พร้อมชดเชยมุม <strong>Control Phase Advance</strong> ($90^\circ$ สำหรับ R44 และ $\sim 76^\circ\text{--}80^\circ$ สำหรับ Bell 407)</li>
+            <li><strong>Dynamic Inflow (Pitt-Peters 3-State + IGE + VRS Blend):</strong> อินทิเกรต $\boldsymbol{\lambda} = [\lambda_0, \lambda_{1s}, \lambda_{1c}]^T$ ตามสมการ Pitt-Peters:
+              <div class="eq-box">$$[M]\boldsymbol{\lambda}^* + [V][L(\chi)]^{-1}\boldsymbol{\lambda} = \mathbf{F}, \qquad [M] = \frac{1}{\pi}\begin{bmatrix} 128/75 & 0 & 0 \\ 0 & 16/45 & 0 \\ 0 & 0 & 16/45 \end{bmatrix}$$</div>
+              ซึ่งสร้าง <strong>Transverse Flow Effect</strong> และ <strong>ETL</strong> โดยอัตโนมัติ จากนั้นปรับด้วย <strong>Cheeseman-Bennett IGE</strong> (Clamp $z/R \ge 0.5$) และสลับผสาน <strong>Leishman VRS Polynomial</strong> เมื่อ $-2 < V_c/v_h < 0$ และความเร็วต่ำกว่า ETL
+            </li>
+            <li><strong>Blade Element Loop &amp; Flapping Dynamics:</strong> วนลูป 8–16 มุมอาซิมัท $\times$ 6–10 สถานีรัศมี รวม Reverse Flow และ Viterna Post-Stall (สร้างทั้ง <strong>Retreating Blade Stall</strong> และ <strong>3 ย่านของ Autorotation</strong> ตามฟิสิกส์จริง) อัปเดตสมการกระพือ $(\beta_0, \beta_{1c}, \beta_{1s})$ และรวมแรง/โมเมนต์ดุมล้อ</li>
+            <li><strong>Drivetrain, Freewheeling Clutch &amp; Tail Rotor:</strong> หาก $\Omega_{\text{eng}} < \Omega_R$ ปลดแรงบิดเครื่องยนต์เป็นศูนย์ อินทิเกรต $\dot{\Omega}_R = (Q_{\text{eng}} - Q_{\text{MR}} - Q_{\text{TR,ref}})/I_{\text{rot}}$ คำนวณแรงขับโรเตอร์หาง (เกิด <strong>Translating Tendency</strong> อัตโนมัติ)</li>
+            <li><strong>Skid Ground Contact &amp; High-Rate RK4:</strong> วางจุดสัมผัสพื้น 4 จุด (หัว–ท้ายของสกีซ้าย–ขวา) พร้อมแรงเสียดทานด้านข้างเพื่อจำลอง <strong>Dynamic Rollover</strong> และอินทิเกรตที่ 200–400 Hz</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- REFERENCES -->
+      <section id="references">
+        <h2><span class="sec-num">R</span> แหล่งอ้างอิงมาตรฐาน (Standard Engineering &amp; Aviation References)</h2>
+        <ul>
+          <li><strong>FAA Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C):</strong> Aerodynamics of Flight, Left-Turning Tendencies, CG/Stability, ISA &amp; Density Altitude.</li>
+          <li><strong>FAA Helicopter Flying Handbook (FAA-H-8083-21B):</strong> Swashplate Assembly, Rotor Systems, Dissymmetry of Lift, Ground Effect, ETL, VRS (รวม Vuichard Recovery) และ Autorotation.</li>
+          <li><strong>NASA Glenn Research Center (Beginner's Guide to Aeronautics):</strong> Bernoulli &amp; Newton Lift Theories, Equal Transit Time Fallacy, Open Brayton Cycle &amp; Jet Propulsion.</li>
+          <li><strong>NASA Technical Papers &amp; NACA Reports:</strong> NACA Report 824 (Abbott &amp; von Doenhoff — <em>Theory of Wing Sections</em>), NASA TM-82944 (Viterna Post-Stall Extrapolation), NASA TP-1538 (F-16 6-DOF Wind Tunnel Simulator Model).</li>
+          <li><strong>Flight Dynamics &amp; Rotorcraft Textbooks:</strong> Stevens &amp; Lewis (<em>Aircraft Control and Simulation</em>), J.D. Mattingly (<em>Aircraft Engine Design</em>), W.H. Mason (<em>Configuration Aerodynamics — Transonic Korn/Lock</em>), J.G. Leishman (<em>Principles of Helicopter Aerodynamics</em>), G.D. Padfield (<em>Helicopter Flight Dynamics</em>), Pitt &amp; Peters (Dynamic Inflow Model), Cheeseman &amp; Bennett (1955 Ground Effect Model).</li>
+          <li><strong>Aircraft POH / RFM / TCDS &amp; Manufacturer Specs:</strong> Cessna 172S POH, Beechcraft King Air 350i Spec &amp; POH, ATR 72-600 Factsheet &amp; ATA 61, Airbus A320neo Technical Data, Boeing 737-800 Specs, GE F110 / CFM LEAP-1A / CFM56-7B Data, Robinson R44 Raven II POH &amp; TCDS, Bell 407 / 407GXi RFM &amp; Training Manual.</li>
+        </ul>
+      </section>
+
+      <footer class="doc-footer">
+        จัดทำเป็นเอกสารข้อกำหนดทางเทคนิคแบบ Self-Contained HTML พร้อมกราฟและแผนภาพ SVG เชิงวิศวกรรม — รองรับการเปิดบนเบราว์เซอร์และพิมพ์เป็น PDF
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const sections = document.querySelectorAll('section[id], header[id], h3[id]');
+    const navLinks = document.querySelectorAll('.toc a');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-15% 0px -75% 0px' });
+    sections.forEach(sec => observer.observe(sec));
+  </script>
+</body>
+</html>
