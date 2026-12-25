@@ -6,7 +6,7 @@
 		"useIgnoreFile": true
 	},
 	"files": {
-    "includes": ["**", "!docs", "!**/*.md", "!**/*.mdx"],
+		"includes": ["**", "!docs", "!**/*.md", "!**/*.mdx"],
 		"ignoreUnknown": false
 	},
 	"formatter": {
